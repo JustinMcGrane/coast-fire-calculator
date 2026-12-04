@@ -3,6 +3,8 @@ import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import OrganizationSchema from "@/components/OrganizationSchema";
+import ReferralTracker from "@/components/ReferralTracker";
 import { SITE_URL } from "@/lib/site";
 
 const fraunces = Fraunces({
@@ -53,6 +55,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable} ${plexMono.variable}`}>
       <body>
+        <OrganizationSchema />
+        <ReferralTracker />
         <SiteHeader />
         {children}
         <SiteFooter />
