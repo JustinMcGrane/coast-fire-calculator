@@ -7,6 +7,7 @@ import { ScenarioRow } from "@/lib/types";
 import { useScenarioSave } from "@/lib/useScenarioSave";
 import { ScenarioSaveRow, SavedScenariosList } from "@/components/ScenarioSaveBlock";
 import { formatHeadline } from "@/lib/scenarioDisplay";
+import { parseAndClampField } from "@/lib/fieldInput";
 
 const FIELD_DEFS: {
   key: keyof BaristaInputs;
@@ -70,8 +71,9 @@ export default function BaristaCalculator({
   }, [result, vals.currentAge]);
 
   function updateField(key: keyof BaristaInputs, raw: string) {
-    const parsed = parseFloat(raw);
-    setVals((prev) => ({ ...prev, [key]: Number.isNaN(parsed) ? 0 : parsed }));
+    const field = FIELD_DEFS.find((f) => f.key === key);
+    const value = parseAndClampField(raw, field?.min, field?.max);
+    setVals((prev) => ({ ...prev, [key]: value }));
   }
 
   function handleLoad(scenario: ScenarioRow) {

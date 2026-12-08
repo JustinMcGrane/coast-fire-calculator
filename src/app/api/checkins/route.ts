@@ -45,6 +45,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Missing scenarioId or balance" }, { status: 400 });
   }
 
+  // RLS on net_worth_checkins only checks user_id = auth.uid(), not that
+  // scenario_id belongs to this user — verify ownership explicitly so a
+  // tampered scenarioId can't attach a check-in to someone else's scenario.
+  const { data: scenario } = await supabase
+    .from("scenarios")
+    .select("id")
+    .eq("id", scenarioId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+  if (!scenario) {
+    return NextResponse.json({ error: "Scenario not found" }, { status: 404 });
+  }
+
   const { data, error } = await supabase
     .from("net_worth_checkins")
     .insert({
