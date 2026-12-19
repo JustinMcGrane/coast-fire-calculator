@@ -11,11 +11,11 @@ import { pageMetadata } from "@/lib/seo";
 import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
-  title: "How to Calculate Your Coast FIRE Number: Formula & Example",
+  title: "How to Calculate Your Coast FIRE Number: Formula",
   description:
     "How to calculate your Coast FIRE number step by step: the formula, a worked example ($197,051 today for $60,000/year at 60), and a free calculator.",
   path: "/coast-fire-number",
-  ogTitle: "How to Calculate Your Coast FIRE Number: Formula & Example | Coast",
+  ogTitle: "How to Calculate Your Coast FIRE Number: Formula | Coast",
 });
 
 const faqItems = [

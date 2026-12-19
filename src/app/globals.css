@@ -647,9 +647,6 @@ body:has(.embed-theme-light) {
   margin: 0 0 16px;
   color: var(--text);
 }
-.placeholder-note {
-  color: var(--gold-soft);
-}
 .content-section code,
 .seo-guide code {
   font-family: var(--font-plex-mono), monospace;

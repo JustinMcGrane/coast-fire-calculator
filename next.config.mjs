@@ -1,5 +1,17 @@
 /** @type {import('next').NextConfig} */
+const securityHeaders = [
+  {
+    key: "X-Content-Type-Options",
+    value: "nosniff",
+  },
+  {
+    key: "Referrer-Policy",
+    value: "strict-origin-when-cross-origin",
+  },
+];
+
 const nextConfig = {
+  poweredByHeader: false,
   async redirects() {
     return [
       {
@@ -12,8 +24,16 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: "/",
+        headers: securityHeaders,
+      },
+      {
+        source: "/:path*",
+        headers: securityHeaders,
+      },
+      {
         // Allow personal-finance blogs and newsletters to iframe the widget.
-        // Other routes keep the current header set unchanged.
+        // Do not set X-Frame-Options on these routes.
         source: "/embed/:path*",
         headers: [
           {

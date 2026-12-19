@@ -49,19 +49,16 @@ export default function TermsPage() {
             Subscriptions renew automatically at the end of each billing period unless you cancel.
           </li>
           <li>
-            You can cancel anytime through the billing portal linked from your dashboard. After you
-            cancel, Premium stays active until the end of the period you&apos;ve already paid for.
+            You can cancel a Premium subscription anytime before the next billing cycle to prevent
+            renewal. Cancel through the billing portal linked from your dashboard. After you cancel,
+            Premium stays active until the end of the period you&apos;ve already paid for.
           </li>
           <li>
-            <span className="placeholder-note">
-              [REFUND POLICY: e.g. &quot;Payments are non-refundable except where required by
-              law.&quot; CONFIRM YOUR POLICY.]
-            </span>
+            Payments are non-refundable except where required by applicable law.
           </li>
           <li>
-            <span className="placeholder-note">
-              [TAXES: state whether prices include applicable taxes.]
-            </span>
+            Prices exclude applicable taxes. Applicable sales, VAT, or similar taxes may be added at
+            checkout where required.
           </li>
         </ul>
 
@@ -74,9 +71,11 @@ export default function TermsPage() {
 
         <h2>Intellectual property</h2>
         <p>
-          The Site, including its design, text, and software, belongs to Get Coast Fire or its
-          licensors. You may use the Site for personal, non-commercial purposes.{" "}
-          <span className="placeholder-note">[ADJUST IF NEEDED.]</span>
+          The Site, including its design, text, calculators, charts, and software, belongs to Get
+          Coast Fire or its licensors. You may use the calculators for personal, non-commercial
+          purposes. You may embed the Coast FIRE calculator widget on another site as described on
+          our embed page, provided you keep the required attribution link. You may not copy, modify,
+          resell, or reverse engineer the Site except as allowed by applicable law.
         </p>
 
         <h2>Disclaimer</h2>
@@ -88,10 +87,13 @@ export default function TermsPage() {
 
         <h2>Limitation of liability</h2>
         <p>
-          To the extent permitted by law, Get Coast Fire won&apos;t be liable for any indirect,
-          incidental, or consequential damages arising from your use of the Site or reliance on
-          calculator results.{" "}
-          <span className="placeholder-note">[HAVE THIS SECTION REVIEWED.]</span>
+          To the fullest extent permitted by law, Get Coast Fire and Justin McGrane will not be
+          liable for any indirect, incidental, special, consequential, or punitive damages, or for
+          any loss of profits, data, or goodwill, arising from your use of the Site or reliance on
+          calculator results. Our total liability for any claim relating to the Site or Premium is
+          limited to the amount you paid us for Premium in the 12 months before the claim, or zero
+          dollars if you have not paid for Premium. Some jurisdictions do not allow certain
+          limitations of liability, so some of these limits may not apply to you.
         </p>
 
         <h2>Termination</h2>
