@@ -13,12 +13,14 @@ export default async function SiteHeader() {
       <Link href="/" className="site-logo">
         coast<em>fire</em>
       </Link>
-      <nav className="site-nav">
-        <Link href="/coast-fire-number">Coast FIRE number</Link>
-        <Link href="/coast-fire-calculator-retirement">Coast FIRE near retirement</Link>
+      <nav className="site-nav" aria-label="Primary">
+        <Link href="/coast-fire-number">Coast number</Link>
+        <Link href="/coast-fire-calculator-retirement">Near retirement</Link>
         <Link href="/fire-calculator">FIRE calculator</Link>
-        <Link href="/how-long-will-my-money-last">How long will my money last</Link>
-        <Link href="/barista-fire-calculator">Barista FIRE calculator</Link>
+        <Link href="/how-long-will-my-money-last">Savings longevity</Link>
+        <Link href="/barista-fire-calculator">Barista FIRE</Link>
+      </nav>
+      <div className="site-header-actions">
         <Link href="/pricing">Premium</Link>
         {user ? (
           <>
@@ -28,7 +30,7 @@ export default async function SiteHeader() {
         ) : (
           <Link href="/login">Sign in</Link>
         )}
-      </nav>
+      </div>
     </header>
   );
 }

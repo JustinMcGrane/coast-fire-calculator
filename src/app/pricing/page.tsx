@@ -51,8 +51,11 @@ export default async function PricingPage() {
 
   return (
     <div className="wrap" style={{ paddingTop: 48 }}>
-      <div className="content-section" style={{ margin: "0 auto 40px", textAlign: "center" }}>
-        <h1>Coast FIRE Premium</h1>
+      <div className="pricing-hero">
+        <div className="hero-eyebrow">Premium</div>
+        <h1>
+          Coast FIRE <em>Premium</em>
+        </h1>
         <p>
           The calculator itself is free forever, no account required. Premium adds the tools for
           tracking your plan over time and seeing a realistic range of outcomes instead of one
@@ -87,9 +90,9 @@ export default async function PricingPage() {
           ) : user ? (
             <UpgradeButtons />
           ) : (
-            <p className="section-sub" style={{ marginBottom: 0 }}>
-              <Link href="/login">Sign in</Link> first, then upgrade.
-            </p>
+            <Link href="/login" className="primary-link">
+              Sign in to upgrade
+            </Link>
           )}
         </div>
       </div>

@@ -148,10 +148,10 @@ export default async function CoastFireNumberByAgePage({
         </p>
         <h3>Methodology</h3>
         <p>
-          Tables call the site&apos;s <code>project()</code> function, which sets{" "}
-          <code>coastNumberToday = retirementNumber / (1 + annualReturn/100) ^ yearsToRetire</code>.
-          Returns are nominal and constant. The model does not add inflation, taxes, Social
-          Security, or contribution room. For the formula walkthrough, see{" "}
+          The tables use the same compounding math the calculator uses: coast number = retirement
+          number ÷ (1 + annual return) ^ years until retirement. Returns are nominal and constant.
+          The model does not add inflation, taxes, Social Security, or contribution room. For the
+          formula walkthrough, see{" "}
           <Link href="/coast-fire-number">how to calculate your Coast FIRE number</Link>. To test
           your own age, savings, and contributions, use the{" "}
           <Link href="/">Coast FIRE calculator</Link>. If you are comparing a part-time bridge

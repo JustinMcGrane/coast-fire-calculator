@@ -63,7 +63,7 @@ export default function CoastByAgeTable() {
         contributions, to grow into the retirement number by the selected retirement age. Defaults
         match the homepage calculator: retire at {BY_AGE_DEFAULTS.retireAge}, {BY_AGE_DEFAULTS.annualReturn}%
         expected annual return, and a {swr}% safe withdrawal rate. Change the controls to recompute
-        the same <code>project()</code> math the calculator uses.
+        the same compounding math the calculator uses.
       </p>
 
       <div className="seo-controls">

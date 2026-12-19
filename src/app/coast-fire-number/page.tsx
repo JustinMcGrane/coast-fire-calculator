@@ -76,7 +76,8 @@ export default async function CoastFireNumberPage({ searchParams }: { searchPara
       />
       <Hero
         eyebrow="Coast FIRE Number"
-        heading="How to Calculate Your Coast FIRE Number"
+        title="Calculate your"
+        emphasis="coast fire number"
         subhead="Your coast fire number is the specific dollar amount you need invested today — untouched — to coast to your retirement target. Use the formula below, then plug in your numbers with the calculator."
       />
       <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />

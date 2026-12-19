@@ -30,9 +30,9 @@ const faqItems = [
       "First we calculate your retirement number: desired annual spending divided by your safe withdrawal rate. Then we discount that number back to today using your expected annual return, compounded over the years between now and your target retirement age. That discounted value is your coast FIRE number — what you'd need invested right now, with no further contributions, to reach your retirement number on schedule.",
   },
   {
-    question: "Is a coast fire calculator the same as a coastfire or coast FI calculator?",
+    question: "Do I need an account to use this calculator?",
     answer:
-      "Yes — \"coast fire calculator,\" \"coastfire calculator,\" and \"coast FI calculator\" (FI = Financial Independence, without the \"retire early\") all describe the same tool and the same math. This calculator covers all of them: enter your numbers once and get your coast number, your projected coast age, and a chart comparing full contributions against coasting.",
+      "No. The Coast FIRE calculator is free and unlimited with no account required. A free account lets you save a scenario; Premium adds unlimited saved scenarios, tracking, and Monte Carlo bands.",
   },
   {
     question: "What if I haven't reached Coast FIRE yet?",
@@ -67,13 +67,11 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
       />
       <Hero
         eyebrow="Coast FIRE Calculator"
-        heading="Coast FIRE Calculator: Find Your Coast FIRE Number"
-        subhead="The moment your savings can grow to retirement on their own — no more contributions required. Everything after that is just the current carrying you in. Also known as a coastfire calculator, a fire coast calculator, or a coast FI calculator — same math, same tool."
+        title="Find your"
+        emphasis="coast"
+        subhead="The moment your savings can grow to retirement on their own — no more contributions required. Everything after that is just the current carrying you in."
       />
       <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
-      <p className="embed-cta">
-        <Link href="/embed">Embed this calculator</Link>
-      </p>
 
       <div className="content-section">
         <h2>What is Coast FIRE?</h2>
@@ -114,6 +112,10 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
           <Link href="/coast-fire-number-by-age">Coast FIRE number by age</Link>. If you are
           deciding between leaving investments untouched and a part-time bridge with a small
           withdrawal, see <Link href="/coast-fire-vs-barista-fire">Coast FIRE vs Barista FIRE</Link>.
+        </p>
+        <p>
+          Publishing a personal finance post? You can{" "}
+          <Link href="/embed">embed this calculator</Link> on your own site.
         </p>
       </div>
 

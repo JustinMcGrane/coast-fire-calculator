@@ -15,8 +15,8 @@ export default function PrivacyPage() {
         <h1>Privacy Policy</h1>
         <p>Last updated: {LAST_UPDATED_DISPLAY}</p>
         <p>
-          This Privacy Policy explains how Get Coast Fire, operated by Justin McGrane
-          (&quot;Coast&quot;, &quot;we&quot;, &quot;us&quot;) collects, uses, and shares information
+          This Privacy Policy explains how Coast, operated by Justin McGrane
+          (&quot;we&quot;, &quot;us&quot;) collects, uses, and shares information
           when you use getcoastfire.com (the &quot;Site&quot;).
         </p>
 
@@ -25,7 +25,7 @@ export default function PrivacyPage() {
           <li>
             <strong>Calculator inputs.</strong> The calculators run in your browser. We do not save
             the numbers you type unless you choose to save a scenario to an account. On the Coast
-            FIRE, FIRE, and savings-longevity calculators, after you edit an input those numbers are
+            FIRE, FIRE, and how long will my money last calculators, after you edit an input those numbers are
             written into the page URL so you can copy a shareable link. Anyone you send that link to
             can see the inputs in the URL. The embeddable Coast FIRE widget keeps inputs inside the
             widget and does not rewrite the host page URL. The Barista FIRE calculator keeps inputs
@@ -144,7 +144,7 @@ export default function PrivacyPage() {
 
         <h2>Contact</h2>
         <p>
-          Get Coast Fire
+          Coast
           <br />
           Justin McGrane
           <br />

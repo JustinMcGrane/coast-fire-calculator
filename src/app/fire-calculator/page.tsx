@@ -67,7 +67,9 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
       />
       <Hero
         eyebrow="FIRE Calculator"
-        heading="FIRE Calculator: Find Your Financial Independence Number"
+        title="Find your"
+        emphasis="financial independence"
+        suffix=" number."
         subhead="See the age you reach financial independence at your current savings rate, and the exact number you need invested to get there. Free, unlimited, no account required."
       />
       <FireCalculator initialInputs={parseFiShareParams(searchParams)} isSignedIn={!!user} />

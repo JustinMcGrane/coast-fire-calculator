@@ -21,7 +21,7 @@ export default function AboutPage() {
 
         <h2>Who runs Coast</h2>
         <p>
-          Coast is run by Justin McGrane (Get Coast Fire). He created Coast to give users a better
+          Coast is run by Justin McGrane. He created Coast to give users a better
           way to manage their finances and a clearer vision of the future.
         </p>
 

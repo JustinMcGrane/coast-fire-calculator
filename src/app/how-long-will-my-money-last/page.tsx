@@ -63,7 +63,9 @@ export default async function HowLongWillMyMoneyLastPage({
       />
       <Hero
         eyebrow="Retirement Savings Calculator"
-        heading="How long will your money last?"
+        title="How long will"
+        emphasis="your money last?"
+        suffix=""
         subhead="See exactly how long your retirement savings will last, given your withdrawal amount and expected return — with a chart showing your balance over time."
       />
       <LongevityCalculator
