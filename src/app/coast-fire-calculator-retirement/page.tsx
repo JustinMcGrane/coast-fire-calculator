@@ -4,6 +4,7 @@ import CoastCalculator from "@/components/CoastCalculator";
 import Faq from "@/components/Faq";
 import { createClient } from "@/lib/supabase/server";
 import { CoastInputs } from "@/lib/coastfire";
+import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata: Metadata = {
   title: "Coast Fire Calculator for Retirement — Near-Retirement Edition",
@@ -51,7 +52,11 @@ const faqItems = [
   },
 ];
 
-export default async function CoastFireRetirementPage() {
+export default async function CoastFireRetirementPage({
+  searchParams,
+}: {
+  searchParams?: SearchParams;
+}) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -65,7 +70,10 @@ export default async function CoastFireRetirementPage() {
         emphasis="close to retirement"
         subhead="If retirement is 10-15 years out rather than 30, the math still works the same way — just with less runway. See whether your current savings can already coast the rest of the way."
       />
-      <CoastCalculator initialInputs={nearRetirementDefaults} isSignedIn={!!user} />
+      <CoastCalculator
+        initialInputs={parseCoastShareParams(searchParams, nearRetirementDefaults)}
+        isSignedIn={!!user}
+      />
 
       <div className="content-section">
         <h2>Coast FIRE with a shorter runway</h2>

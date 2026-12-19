@@ -5,6 +5,7 @@ import LongevityCalculator from "@/components/LongevityCalculator";
 import Faq from "@/components/Faq";
 import { fmtUSD } from "@/lib/coastfire";
 import { createClient } from "@/lib/supabase/server";
+import { parseLongevityShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata: Metadata = {
   title: "How Long Will My Money Last? — Retirement Savings Calculator",
@@ -42,7 +43,11 @@ const faqItems = [
   },
 ];
 
-export default async function HowLongWillMyMoneyLastPage() {
+export default async function HowLongWillMyMoneyLastPage({
+  searchParams,
+}: {
+  searchParams?: SearchParams;
+}) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -57,7 +62,10 @@ export default async function HowLongWillMyMoneyLastPage() {
         suffix=""
         subhead="See exactly how long your retirement savings will last, given your withdrawal amount and expected return — with a chart showing your balance over time."
       />
-      <LongevityCalculator isSignedIn={!!user} />
+      <LongevityCalculator
+        initialInputs={parseLongevityShareParams(searchParams)}
+        isSignedIn={!!user}
+      />
 
       <div className="content-section">
         <h2>How this calculator works</h2>

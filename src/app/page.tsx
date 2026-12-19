@@ -4,6 +4,7 @@ import Hero from "@/components/Hero";
 import CoastCalculator from "@/components/CoastCalculator";
 import Faq from "@/components/Faq";
 import { createClient } from "@/lib/supabase/server";
+import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata: Metadata = {
   title: "Coast FIRE Calculator — Find Your Coast FIRE Number",
@@ -51,7 +52,7 @@ const faqItems = [
   },
 ];
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams?: SearchParams }) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -65,7 +66,10 @@ export default async function HomePage() {
         emphasis="coast"
         subhead="The moment your savings can grow to retirement on their own — no more contributions required. Everything after that is just the current carrying you in. Also known as a coastfire calculator, a fire coast calculator, or a coast FI calculator — same math, same tool."
       />
-      <CoastCalculator isSignedIn={!!user} />
+      <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
+      <p className="embed-cta">
+        <Link href="/embed">Embed this calculator</Link>
+      </p>
 
       <div className="content-section">
         <h2>What is Coast FIRE?</h2>

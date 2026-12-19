@@ -9,6 +9,21 @@ const nextConfig = {
       },
     ];
   },
+  async headers() {
+    return [
+      {
+        // Allow personal-finance blogs and newsletters to iframe the widget.
+        // Other routes keep the current header set unchanged.
+        source: "/embed/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value: "frame-ancestors *",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

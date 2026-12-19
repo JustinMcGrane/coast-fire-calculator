@@ -8,6 +8,8 @@ import { useScenarioSave } from "@/lib/useScenarioSave";
 import { ScenarioSaveRow, SavedScenariosList } from "@/components/ScenarioSaveBlock";
 import { formatHeadline } from "@/lib/scenarioDisplay";
 import { parseAndClampField } from "@/lib/fieldInput";
+import { useShareableUrl } from "@/lib/useShareableUrl";
+import ShareLinkButton from "@/components/ShareLinkButton";
 
 const FIELD_DEFS: {
   key: keyof CoastInputs;
@@ -30,14 +32,17 @@ const FIELD_DEFS: {
 export default function CoastCalculator({
   initialInputs = DEFAULT_INPUTS,
   isSignedIn = false,
+  embed = false,
 }: {
   initialInputs?: CoastInputs;
   isSignedIn?: boolean;
+  embed?: boolean;
 }) {
   const [vals, setVals] = useState<CoastInputs>(initialInputs);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const result = useMemo(() => project(vals), [vals]);
+  useShareableUrl(vals, !embed);
 
   const {
     scenarioName,
@@ -191,25 +196,31 @@ export default function CoastCalculator({
             </div>
           </div>
 
-          <ScenarioSaveRow
-            isSignedIn={isSignedIn}
-            scenarioName={scenarioName}
-            setScenarioName={setScenarioName}
-            saveState={saveState}
-            saveError={saveError}
-            onSave={handleSave}
-          />
+          {!embed && <ShareLinkButton values={vals} />}
+
+          {!embed && (
+            <ScenarioSaveRow
+              isSignedIn={isSignedIn}
+              scenarioName={scenarioName}
+              setScenarioName={setScenarioName}
+              saveState={saveState}
+              saveError={saveError}
+              onSave={handleSave}
+            />
+          )}
         </div>
       </div>
 
-      <SavedScenariosList
-        isSignedIn={isSignedIn}
-        saved={saved}
-        loadingSaved={loadingSaved}
-        formatMeta={formatHeadline}
-        onLoad={handleLoad}
-        onDelete={handleDelete}
-      />
+      {!embed && (
+        <SavedScenariosList
+          isSignedIn={isSignedIn}
+          saved={saved}
+          loadingSaved={loadingSaved}
+          formatMeta={formatHeadline}
+          onLoad={handleLoad}
+          onDelete={handleDelete}
+        />
+      )}
 
       <p className="foot-note">
         Estimates only, based on a constant annual return and constant contributions — real markets
