@@ -8,6 +8,7 @@ import LastUpdated from "@/components/LastUpdated";
 import { createClient } from "@/lib/supabase/server";
 import { fmtUSD } from "@/lib/coastfire";
 import { pageMetadata } from "@/lib/seo";
+import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
   title: "How to Calculate Your Coast FIRE Number: Formula & Example",
@@ -55,7 +56,7 @@ function coastNumberAtAge(currentAge: number, retireAge: number, retirementNumbe
   return retirementNumber / Math.pow(1 + annualReturn / 100, years);
 }
 
-export default async function CoastFireNumberPage() {
+export default async function CoastFireNumberPage({ searchParams }: { searchParams?: SearchParams }) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -78,7 +79,7 @@ export default async function CoastFireNumberPage() {
         heading="How to Calculate Your Coast FIRE Number"
         subhead="Your coast fire number is the specific dollar amount you need invested today — untouched — to coast to your retirement target. Use the formula below, then plug in your numbers with the calculator."
       />
-      <CoastCalculator isSignedIn={!!user} />
+      <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
 
       <div className="content-section">
         <h2>What is my coast fire number?</h2>
@@ -160,6 +161,12 @@ export default async function CoastFireNumberPage() {
           even happens. Because all of these inputs shift over time, it&apos;s worth recalculating your
           coast fire number at least once a year, or any time your savings, income, or retirement
           timeline changes meaningfully.
+        </p>
+        <h3>Coast FIRE number by age</h3>
+        <p>
+          The formula is the same at every age; the result changes because fewer years remain until
+          retirement. For a chart of coast numbers at 25, 30, 35, 40, 45, 50, and 55, see{" "}
+          <Link href="/coast-fire-number-by-age">Coast FIRE number by age</Link>.
         </p>
       </div>
 

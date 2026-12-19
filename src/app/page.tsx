@@ -6,6 +6,7 @@ import CalculatorSchema from "@/components/CalculatorSchema";
 import LastUpdated from "@/components/LastUpdated";
 import { createClient } from "@/lib/supabase/server";
 import { pageMetadata } from "@/lib/seo";
+import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
   title: "Coast FIRE Calculator: Free Coast Number & Coast Age",
@@ -50,7 +51,7 @@ const faqItems = [
   },
 ];
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: { searchParams?: SearchParams }) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -69,7 +70,10 @@ export default async function HomePage() {
         heading="Coast FIRE Calculator: Find Your Coast FIRE Number"
         subhead="The moment your savings can grow to retirement on their own — no more contributions required. Everything after that is just the current carrying you in. Also known as a coastfire calculator, a fire coast calculator, or a coast FI calculator — same math, same tool."
       />
-      <CoastCalculator isSignedIn={!!user} />
+      <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
+      <p className="embed-cta">
+        <Link href="/embed">Embed this calculator</Link>
+      </p>
 
       <div className="content-section">
         <h2>What is Coast FIRE?</h2>
@@ -103,6 +107,13 @@ export default async function HomePage() {
           If you want to know the age you reach full financial independence at your{" "}
           <em>current</em> contribution rate — rather than what you&apos;d need today to stop
           contributing — see our <Link href="/fire-calculator">FIRE calculator</Link>.
+        </p>
+        <h3>Coast FIRE number by age, or Coast vs Barista?</h3>
+        <p>
+          To look up coast numbers at 25 through 55 across common spending targets, see{" "}
+          <Link href="/coast-fire-number-by-age">Coast FIRE number by age</Link>. If you are
+          deciding between leaving investments untouched and a part-time bridge with a small
+          withdrawal, see <Link href="/coast-fire-vs-barista-fire">Coast FIRE vs Barista FIRE</Link>.
         </p>
       </div>
 

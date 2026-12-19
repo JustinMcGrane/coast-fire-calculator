@@ -8,6 +8,7 @@ import LastUpdated from "@/components/LastUpdated";
 import { fmtUSD } from "@/lib/coastfire";
 import { createClient } from "@/lib/supabase/server";
 import { pageMetadata } from "@/lib/seo";
+import { parseLongevityShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
   title: "How Long Will My Money Last? — Retirement Savings Calculator",
@@ -42,7 +43,11 @@ const faqItems = [
   },
 ];
 
-export default async function HowLongWillMyMoneyLastPage() {
+export default async function HowLongWillMyMoneyLastPage({
+  searchParams,
+}: {
+  searchParams?: SearchParams;
+}) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -61,7 +66,10 @@ export default async function HowLongWillMyMoneyLastPage() {
         heading="How long will your money last?"
         subhead="See exactly how long your retirement savings will last, given your withdrawal amount and expected return — with a chart showing your balance over time."
       />
-      <LongevityCalculator isSignedIn={!!user} />
+      <LongevityCalculator
+        initialInputs={parseLongevityShareParams(searchParams)}
+        isSignedIn={!!user}
+      />
 
       <div className="content-section">
         <h2>How this calculator works</h2>
@@ -84,6 +92,13 @@ export default async function HowLongWillMyMoneyLastPage() {
           If you haven&apos;t retired yet and want to know what you need <em>invested today</em> to
           reach your number, see our <Link href="/">Coast FIRE calculator</Link> or the general{" "}
           <Link href="/fire-calculator">FIRE calculator</Link>.
+        </p>
+        <h3>How long will $300k, $500k, or $1 million last?</h3>
+        <p>
+          Jump to a prefilled scenario:{" "}
+          <Link href="/how-long-will-300k-last">how long $300k will last</Link>,{" "}
+          <Link href="/how-long-will-500k-last">how long $500k will last</Link>, or{" "}
+          <Link href="/how-long-will-1-million-last">how long $1 million will last</Link>.
         </p>
 
         <h2>How long savings last by withdrawal rate and return</h2>

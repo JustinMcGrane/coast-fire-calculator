@@ -55,6 +55,14 @@ export default function AboutPage() {
             <Link href="/how-long-will-my-money-last">How long will my money last?</Link>: how long
             retirement savings last at a given withdrawal.
           </li>
+          <li>
+            <Link href="/coast-fire-number-by-age">Coast FIRE number by age</Link>: coast numbers at
+            ages 25 through 55 across common spending targets.
+          </li>
+          <li>
+            <Link href="/coast-fire-vs-barista-fire">Coast FIRE vs Barista FIRE</Link>: zero-withdrawal
+            coasting compared with a part-time bridge.
+          </li>
         </ul>
 
         <h2>How the estimates work</h2>

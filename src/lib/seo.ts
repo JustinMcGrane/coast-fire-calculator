@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL } from "@/lib/site";
+import { CANONICAL_ORIGIN } from "@/lib/seoMath";
 
 export const LAST_UPDATED_DISPLAY = "December 19, 2026";
 export const LAST_UPDATED_ISO = "2026-12-19";
@@ -53,8 +53,8 @@ export function webApplicationSchema({
   urlPath: string;
   description: string;
 }) {
-  const url = `${SITE_URL}${urlPath === "/" ? "/" : urlPath}`;
-  const idBase = idPath === "/" ? `${SITE_URL}/` : `${SITE_URL}${idPath}`;
+  const url = `${CANONICAL_ORIGIN}${urlPath === "/" ? "/" : urlPath}`;
+  const idBase = idPath === "/" ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}${idPath}`;
 
   return {
     "@context": "https://schema.org",
@@ -72,7 +72,7 @@ export function webApplicationSchema({
       price: "0",
       priceCurrency: "USD",
     },
-    publisher: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${CANONICAL_ORIGIN}/#organization` },
     inLanguage: "en-US",
   };
 }

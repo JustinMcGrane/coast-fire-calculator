@@ -30,12 +30,16 @@ export function drawChart(canvas: HTMLCanvasElement, result: CoastResult, vals: 
 
   const xForAge = (age: number) => padL + ((age - minAge) / Math.max(maxAge - minAge, 0.0001)) * w;
   const yForVal = (val: number) => padT + h - (val / maxVal) * h;
+  const lightTheme = Boolean(canvas.closest(".embed-theme-light"));
+  const gridColor = lightTheme ? "rgba(27,40,51,0.10)" : "rgba(242,239,231,0.08)";
+  const labelColor = lightTheme ? "rgba(92,109,120,0.95)" : "rgba(143,163,176,0.9)";
+  const targetColor = lightTheme ? "rgba(92,109,120,0.7)" : "rgba(143,163,176,0.6)";
 
   // gridlines
-  ctx.strokeStyle = "rgba(242,239,231,0.08)";
+  ctx.strokeStyle = gridColor;
   ctx.lineWidth = 1;
   ctx.font = "11px IBM Plex Mono, monospace";
-  ctx.fillStyle = "rgba(143,163,176,0.9)";
+  ctx.fillStyle = labelColor;
   for (let i = 0; i <= 3; i++) {
     const val = (maxVal * i) / 3;
     const y = yForVal(val);
@@ -50,7 +54,7 @@ export function drawChart(canvas: HTMLCanvasElement, result: CoastResult, vals: 
   const ty = yForVal(result.retirementNumber);
   ctx.save();
   ctx.setLineDash([4, 4]);
-  ctx.strokeStyle = "rgba(143,163,176,0.6)";
+  ctx.strokeStyle = targetColor;
   ctx.beginPath();
   ctx.moveTo(padL, ty);
   ctx.lineTo(padL + w, ty);
@@ -97,11 +101,15 @@ export function drawChart(canvas: HTMLCanvasElement, result: CoastResult, vals: 
   }
 
   // x axis labels
-  ctx.fillStyle = "rgba(143,163,176,0.9)";
+  ctx.fillStyle = labelColor;
   ctx.font = "11px IBM Plex Mono, monospace";
-  [minAge, Math.round((minAge + maxAge) / 2), maxAge].forEach((age) => {
+  [minAge, Math.round((minAge + maxAge) / 2), maxAge].forEach((age, index, ages) => {
     const x = xForAge(age);
-    ctx.fillText("age " + Math.round(age), x - 18, cssHeight - 8);
+    const label = "age " + Math.round(age);
+    const labelWidth = ctx.measureText(label).width;
+    const drawX =
+      index === 0 ? x : index === ages.length - 1 ? x - labelWidth : x - labelWidth / 2;
+    ctx.fillText(label, drawX, cssHeight - 8);
   });
 }
 

@@ -8,6 +8,8 @@ import { useScenarioSave } from "@/lib/useScenarioSave";
 import { ScenarioSaveRow, SavedScenariosList } from "@/components/ScenarioSaveBlock";
 import { formatHeadline } from "@/lib/scenarioDisplay";
 import { parseAndClampField } from "@/lib/fieldInput";
+import { useShareableUrl } from "@/lib/useShareableUrl";
+import ShareLinkButton from "@/components/ShareLinkButton";
 
 const FIELD_DEFS: {
   key: keyof LongevityInputs;
@@ -35,6 +37,7 @@ export default function LongevityCalculator({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const result = useMemo(() => projectLongevity(vals), [vals]);
+  useShareableUrl(vals);
 
   const {
     scenarioName,
@@ -164,6 +167,8 @@ export default function LongevityCalculator({
               Projected balance
             </div>
           </div>
+
+          <ShareLinkButton values={vals} />
 
           <ScenarioSaveRow
             isSignedIn={isSignedIn}
