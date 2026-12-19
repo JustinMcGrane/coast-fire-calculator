@@ -1,24 +1,23 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import FireCalculator from "@/components/FireCalculator";
 import Faq from "@/components/Faq";
-import { fmtUSD } from "@/lib/coastfire";
+import CalculatorSchema from "@/components/CalculatorSchema";
+import LastUpdated from "@/components/LastUpdated";
+import { DEFAULT_FI_INPUTS, fmtUSD, projectFI } from "@/lib/coastfire";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
 import { parseFiShareParams, type SearchParams } from "@/lib/shareParams";
 
-export const metadata: Metadata = {
-  title: "FIRE Calculator — Find Your Financial Independence Number",
+export const metadata = pageMetadata({
+  title: "FIRE Calculator — Your FI Number & FI Age, Free",
   description:
     "Free FIRE calculator — no signup needed. Instantly find the age you reach financial independence and the exact number you need invested to get there.",
-  alternates: { canonical: "/fire-calculator" },
-  openGraph: {
-    title: "FIRE Calculator — Find Your Financial Independence Number",
-    description:
-      "Free, no signup needed — find the age you reach financial independence at your current savings rate.",
-    url: "/fire-calculator",
-  },
-};
+  path: "/fire-calculator",
+  ogTitle: "FIRE Calculator — Your FI Number & FI Age, Free | Coast",
+  ogDescription:
+    "Free, no signup needed — find the age you reach financial independence at your current savings rate.",
+});
 
 const faqItems = [
   {
@@ -54,13 +53,21 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
     data: { user },
   } = await supabase.auth.getUser();
 
+  const example = projectFI(DEFAULT_FI_INPUTS);
+  const exampleFiAge = example.fiAgeYears?.toFixed(1) ?? "—";
+  const exampleYears = example.yearsToFI?.toFixed(1) ?? "—";
+
   return (
     <>
+      <CalculatorSchema
+        idPath="/fire-calculator"
+        name="FIRE Calculator"
+        urlPath="/fire-calculator"
+        description="Free FIRE calculator. Find your financial independence number and the age you reach it at your current savings rate."
+      />
       <Hero
         eyebrow="FIRE Calculator"
-        title="Find your"
-        emphasis="financial independence"
-        suffix=" number."
+        heading="FIRE Calculator: Find Your Financial Independence Number"
         subhead="See the age you reach financial independence at your current savings rate, and the exact number you need invested to get there. Free, unlimited, no account required."
       />
       <FireCalculator initialInputs={parseFiShareParams(searchParams)} isSignedIn={!!user} />
@@ -77,11 +84,15 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
         </p>
         <h3>Worked example</h3>
         <p>
-          At $65,000 saved, $1,800/month contributed, a 7% expected return, $60,000/year desired
-          spending, and a 4% withdrawal rate: your FI number is{" "}
-          <strong>{fmtUSD(60000 / 0.04)}</strong>. Projecting forward, that portfolio crosses{" "}
-          {fmtUSD(60000 / 0.04)} at roughly age 30 + years of compounding — the calculator above runs
-          this instantly with your own numbers.
+          At age {DEFAULT_FI_INPUTS.currentAge}, with {fmtUSD(DEFAULT_FI_INPUTS.currentSavings)}{" "}
+          saved, {fmtUSD(DEFAULT_FI_INPUTS.monthlyContribution)}/month contributed, a{" "}
+          {DEFAULT_FI_INPUTS.annualReturn}% expected return,{" "}
+          {fmtUSD(DEFAULT_FI_INPUTS.desiredSpending)}/year desired spending, and a{" "}
+          {DEFAULT_FI_INPUTS.swr}% withdrawal rate: your FI number is{" "}
+          <strong>{fmtUSD(example.retirementNumber)}</strong>. Projecting forward, that portfolio
+          crosses {fmtUSD(example.retirementNumber)} at roughly age {exampleFiAge} — about{" "}
+          {exampleYears} years of compounding — the calculator above runs this instantly with your
+          own numbers.
         </p>
         <h3>Looking for Coast FIRE instead?</h3>
         <p>
@@ -97,6 +108,7 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
         </p>
       </div>
 
+      <LastUpdated />
       <Faq items={faqItems} />
     </>
   );

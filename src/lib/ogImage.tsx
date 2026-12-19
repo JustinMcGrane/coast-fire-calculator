@@ -38,10 +38,11 @@ export function OgCard({
       <div
         style={{
           display: "flex",
-          fontSize: 76,
+          flexWrap: "wrap",
+          fontSize: 64,
           lineHeight: 1.15,
           color: "#f2efe7",
-          maxWidth: 920,
+          maxWidth: 980,
         }}
       >
         {title}&nbsp;<span style={{ color: "#e8a33d", fontStyle: "italic" }}>{emphasis}</span>

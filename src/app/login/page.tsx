@@ -4,6 +4,10 @@ import LoginForm from "@/components/LoginForm";
 export const metadata: Metadata = {
   title: "Sign in",
   description: "Sign in to save Coast FIRE scenarios and track your progress over time.",
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
 
 export default function LoginPage() {

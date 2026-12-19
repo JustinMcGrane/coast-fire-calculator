@@ -33,7 +33,7 @@ const plexMono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Coast FIRE Calculator — Find Your Coast FIRE Number",
+    default: "Coast FIRE Calculator: Free Coast Number & Coast Age | Coast",
     template: "%s | Coast",
   },
   description:

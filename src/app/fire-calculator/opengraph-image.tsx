@@ -10,8 +10,8 @@ export default function Image() {
     (
       <OgCard
         eyebrow="FIRE Calculator"
-        title="Find your"
-        emphasis="financial independence"
+        title="FIRE Calculator:"
+        emphasis="Find Your Financial Independence Number"
         domain={SITE_URL.replace(/^https?:\/\//, "")}
       />
     ),

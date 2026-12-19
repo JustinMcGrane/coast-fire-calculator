@@ -16,7 +16,7 @@ export default function OrganizationSchema() {
         "@type": "Organization",
         "@id": ORGANIZATION_ID,
         name: "Get Coast Fire",
-        alternateName: "Coast",
+        alternateName: ["Coast", "Coast FIRE"],
         url: CANONICAL_ORIGIN,
         email: "techhead7818@gmail.com",
         founder: { "@id": PERSON_ID },

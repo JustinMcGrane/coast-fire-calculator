@@ -1,23 +1,22 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import CoastCalculator from "@/components/CoastCalculator";
 import Faq from "@/components/Faq";
+import CalculatorSchema from "@/components/CalculatorSchema";
+import LastUpdated from "@/components/LastUpdated";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
 import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
-export const metadata: Metadata = {
-  title: "Coast FIRE Calculator — Find Your Coast FIRE Number",
+export const metadata = pageMetadata({
+  title: "Coast FIRE Calculator: Free Coast Number & Coast Age",
   description:
     "Free coast fire calculator — no signup needed. Instantly see your coast number, coast age, and a chart comparing full contributions vs. coasting.",
-  alternates: { canonical: "/" },
-  openGraph: {
-    title: "Coast FIRE Calculator — Find Your Coast FIRE Number",
-    description:
-      "Free, no signup needed — find the exact amount you need invested today to coast to retirement.",
-    url: "/",
-  },
-};
+  path: "/",
+  ogTitle: "Coast FIRE Calculator: Free Coast Number & Coast Age | Coast",
+  ogDescription:
+    "Free, no signup needed — find the exact amount you need invested today to coast to retirement.",
+});
 
 const faqItems = [
   {
@@ -60,10 +59,15 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
 
   return (
     <>
+      <CalculatorSchema
+        idPath="/"
+        name="Coast FIRE Calculator"
+        urlPath="/"
+        description="Free Coast FIRE calculator. Find the amount you need invested today to coast to retirement, plus your coast age."
+      />
       <Hero
         eyebrow="Coast FIRE Calculator"
-        title="Find your"
-        emphasis="coast"
+        heading="Coast FIRE Calculator: Find Your Coast FIRE Number"
         subhead="The moment your savings can grow to retirement on their own — no more contributions required. Everything after that is just the current carrying you in. Also known as a coastfire calculator, a fire coast calculator, or a coast FI calculator — same math, same tool."
       />
       <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
@@ -87,7 +91,9 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
           retirement divided by your safe withdrawal rate. We then discount that number back to today
           using your expected annual return, compounded over the years remaining until your target
           retirement age. The result is your <strong>coast FIRE number</strong> — what you&apos;d need
-          invested right now, untouched, to get there on growth alone.
+          invested right now, untouched, to get there on growth alone. For the formula, a worked
+          example, and coast numbers by age, see{" "}
+          <Link href="/coast-fire-number">how to calculate your Coast FIRE number</Link>.
         </p>
         <h3>Coast plan vs. full contributions</h3>
         <p>
@@ -111,6 +117,7 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
         </p>
       </div>
 
+      <LastUpdated />
       <Faq items={faqItems} />
     </>
   );

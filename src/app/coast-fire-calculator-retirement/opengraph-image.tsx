@@ -9,9 +9,9 @@ export default function Image() {
   return new ImageResponse(
     (
       <OgCard
-        eyebrow="Coast Fire Calculator — Retirement Edition"
-        title="Coast fire, even"
-        emphasis="close to retirement"
+        eyebrow="Coast FIRE Calculator — Retirement Edition"
+        title="Coast FIRE Calculator for Retirement:"
+        emphasis="Even Close to Retirement"
         domain={SITE_URL.replace(/^https?:\/\//, "")}
       />
     ),

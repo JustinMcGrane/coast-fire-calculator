@@ -511,6 +511,8 @@ body:has(.embed-theme-light) {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
 }
 .site-logo {
   font-family: var(--font-fraunces), serif;
@@ -525,8 +527,10 @@ body:has(.embed-theme-light) {
 }
 .site-nav {
   display: flex;
-  gap: 20px;
+  gap: 12px 20px;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   font-family: var(--font-plex-mono), monospace;
   font-size: 13px;
 }
@@ -547,7 +551,19 @@ body:has(.embed-theme-light) {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 12px 20px;
+}
+.site-footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+}
+.site-footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+.site-footer a:hover {
+  color: var(--text);
 }
 
 .content-section {
@@ -558,7 +574,10 @@ body:has(.embed-theme-light) {
   font-family: var(--font-fraunces), serif;
   font-weight: 500;
   font-size: 26px;
-  margin: 0 0 14px;
+  margin: 32px 0 14px;
+}
+.content-section > h2:first-child {
+  margin-top: 0;
 }
 .content-section h3 {
   font-family: var(--font-fraunces), serif;
@@ -573,6 +592,63 @@ body:has(.embed-theme-light) {
 }
 .content-section strong {
   color: var(--text);
+}
+.content-section ul,
+.content-section ol {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.7;
+  padding-left: 20px;
+  margin: 0 0 16px;
+}
+.content-section li {
+  margin-bottom: 8px;
+}
+.content-section li strong {
+  color: var(--text);
+}
+.content-table-wrap {
+  overflow-x: auto;
+  margin: 16px 0 20px;
+}
+.content-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.content-table th,
+.content-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  color: var(--text-muted);
+}
+.content-table th {
+  color: var(--text);
+  font-weight: 600;
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.last-updated {
+  max-width: 720px;
+  margin: 28px auto 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.policy-page {
+  padding-top: 48px;
+}
+.policy-page h1 {
+  font-family: var(--font-fraunces), serif;
+  font-weight: 500;
+  font-size: clamp(32px, 5vw, 44px);
+  margin: 0 0 16px;
+  color: var(--text);
+}
+.placeholder-note {
+  color: var(--gold-soft);
 }
 .content-section code,
 .seo-guide code {

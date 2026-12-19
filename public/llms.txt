@@ -24,6 +24,11 @@ Coast FIRE (Financial Independence, Retire Early) is the point at which current 
 ## Other pages
 
 - [Pricing](https://www.getcoastfire.com/pricing): Free vs. Premium tier comparison.
+- [About](https://www.getcoastfire.com/about): who runs Coast and how the estimates are calculated.
+- [Contact](https://www.getcoastfire.com/contact): questions, feedback, and support.
+- [Privacy Policy](https://www.getcoastfire.com/privacy): how Coast handles account, calculator, and billing information.
+- [Terms of Service](https://www.getcoastfire.com/terms): terms for using the calculators, accounts, and Premium.
+- [Embed the Coast FIRE calculator](https://www.getcoastfire.com/embed): embeddable calculator widget.
 
 ## Methodology & Core Formulas
 
