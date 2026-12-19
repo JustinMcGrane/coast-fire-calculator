@@ -81,6 +81,13 @@ export default async function HowLongWillMyMoneyLastPage() {
           reach your number, see our <Link href="/">Coast FIRE calculator</Link> or the general{" "}
           <Link href="/fire-calculator">FIRE calculator</Link>.
         </p>
+        <h3>How long will $300k, $500k, or $1 million last?</h3>
+        <p>
+          Jump to a prefilled scenario:{" "}
+          <Link href="/how-long-will-300k-last">how long $300k will last</Link>,{" "}
+          <Link href="/how-long-will-500k-last">how long $500k will last</Link>, or{" "}
+          <Link href="/how-long-will-1-million-last">how long $1 million will last</Link>.
+        </p>
       </div>
 
       <Faq items={faqItems} />

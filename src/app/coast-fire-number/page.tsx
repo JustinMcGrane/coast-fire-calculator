@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import CoastCalculator from "@/components/CoastCalculator";
 import Faq from "@/components/Faq";
@@ -120,6 +121,12 @@ export default async function CoastFireNumberPage() {
           even happens. Because all of these inputs shift over time, it&apos;s worth recalculating your
           coast fire number at least once a year, or any time your savings, income, or retirement
           timeline changes meaningfully.
+        </p>
+        <h3>Coast FIRE number by age</h3>
+        <p>
+          The formula is the same at every age; the result changes because fewer years remain until
+          retirement. For a chart of coast numbers at 25, 30, 35, 40, 45, 50, and 55, see{" "}
+          <Link href="/coast-fire-number-by-age">Coast FIRE number by age</Link>.
         </p>
       </div>
 
