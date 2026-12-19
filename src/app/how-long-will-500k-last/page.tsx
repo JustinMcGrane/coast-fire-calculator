@@ -10,6 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 import {
   LONGEVITY_PAGE_DEFAULTS,
   canonicalUrl,
+  fmtMonthlyUSD,
   formatYearsPhrase,
   longevityFor,
 } from "@/lib/seoMath";
@@ -65,7 +66,7 @@ const faqItems = [
   },
   {
     question: "How much monthly income is 4% of $500,000?",
-    answer: `${fmtUSD(AMOUNT * 0.04)} per year is ${fmtUSD((AMOUNT * 0.04) / 12)} per month from the portfolio, before Social Security or part-time work.`,
+    answer: `${fmtUSD(AMOUNT * 0.04)} per year is ${fmtMonthlyUSD((AMOUNT * 0.04) / 12)} per month from the portfolio, before Social Security or part-time work.`,
   },
   {
     question: "Can part-time work make $500k last longer?",
@@ -105,7 +106,7 @@ export default async function HowLongWill500kLastPage() {
       <LongevityAmountGuide
         amount={AMOUNT}
         amountLabel="$500,000"
-        monthlySpends={[1667, 2000, 2500, 3000, 3500]}
+        monthlySpends={[(AMOUNT * 0.04) / 12, 2000, 2500, 3000, 3500]}
         uniqueHeading="$500k with a part-time income bridge"
         uniqueBody={
           <>

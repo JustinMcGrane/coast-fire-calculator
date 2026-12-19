@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import {
   LONGEVITY_PAGE_DEFAULTS,
   canonicalUrl,
+  fmtMonthlyUSD,
   formatYearsPhrase,
   longevityFor,
 } from "@/lib/seoMath";
@@ -64,7 +65,7 @@ const faqItems = [
   },
   {
     question: "How much monthly income is 4% of $300,000?",
-    answer: `${fmtUSD(AMOUNT * 0.04)} per year is ${fmtUSD((AMOUNT * 0.04) / 12)} per month. That is a portfolio withdrawal, not a guaranteed paycheck, and it does not include Social Security.`,
+    answer: `${fmtUSD(AMOUNT * 0.04)} per year is ${fmtMonthlyUSD((AMOUNT * 0.04) / 12)} per month. That is a portfolio withdrawal, not a guaranteed paycheck, and it does not include Social Security.`,
   },
   {
     question: "Can I retire on $300k plus Social Security?",

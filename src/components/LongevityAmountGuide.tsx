@@ -5,6 +5,7 @@ import {
   LONGEVITY_PAGE_DEFAULTS,
   LONGEVITY_RETURNS,
   LONGEVITY_WITHDRAWAL_RATES,
+  fmtMonthlyUSD,
   formatYearsPhrase,
   longevityFor,
   longevityYears,
@@ -45,13 +46,13 @@ export default function LongevityAmountGuide({
     return [
       `${(rate * 100).toFixed(0)}%`,
       fmtUSD(withdrawal),
-      fmtUSD(withdrawal / 12),
+      fmtMonthlyUSD(withdrawal / 12),
       ...LONGEVITY_RETURNS.map((ret) => longevityYears(amount, withdrawal, ret, currentAge)),
     ];
   });
 
   const monthlyRows = monthlySpends.map((monthly) => [
-    fmtUSD(monthly),
+    fmtMonthlyUSD(monthly),
     fmtUSD(monthly * 12),
     ...LONGEVITY_RETURNS.map((ret) => longevityYears(amount, monthly * 12, ret, currentAge)),
   ]);
@@ -60,11 +61,12 @@ export default function LongevityAmountGuide({
     <div className="seo-guide">
       <div className="seo-callout">
         <p>
-          <strong>Direct answer:</strong> Starting at age {currentAge} with {fmtUSD(amount)}, a{" "}
-          {(withdrawalRate * 100).toFixed(0)}% first-year withdrawal is {fmtUSD(defaultWithdrawal)}{" "}
-          per year ({fmtUSD(defaultWithdrawal / 12)} per month). At a {annualReturn}% expected
-          return, with that withdrawal held fixed, the portfolio lasts{" "}
-          <strong>{formatYearsPhrase(defaultResult)}</strong>.
+          <strong>Direct answer for the prefilled scenario:</strong> Starting at age {currentAge}{" "}
+          with {fmtUSD(amount)}, a {(withdrawalRate * 100).toFixed(0)}% first-year withdrawal is{" "}
+          {fmtUSD(defaultWithdrawal)} per year ({fmtMonthlyUSD(defaultWithdrawal / 12)} per month).
+          At a {annualReturn}% expected return, with that withdrawal held fixed, the portfolio lasts{" "}
+          <strong>{formatYearsPhrase(defaultResult)}</strong>. Change the calculator inputs above to
+          test a different withdrawal, return, or starting age.
         </p>
       </div>
 
@@ -123,7 +125,8 @@ export default function LongevityAmountGuide({
         calculator library. The monthly rate is <code>(1 + annualReturn/100)^(1/12) − 1</code>. The
         projection stops at 60 years or when the balance reaches zero, whichever comes first. Taxes,
         Social Security, pensions, and market volatility are not modeled unless a worked example
-        below changes the withdrawal to illustrate them. These are estimates, not financial advice.
+        on this page changes the withdrawal to illustrate them. These are estimates, not financial
+        advice.
       </p>
 
       <h2>Related calculators</h2>

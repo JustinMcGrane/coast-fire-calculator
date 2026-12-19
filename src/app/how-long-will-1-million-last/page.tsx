@@ -9,6 +9,7 @@ import { createClient } from "@/lib/supabase/server";
 import {
   LONGEVITY_PAGE_DEFAULTS,
   canonicalUrl,
+  fmtMonthlyUSD,
   formatYearsPhrase,
   longevityFor,
 } from "@/lib/seoMath";
@@ -64,7 +65,7 @@ const faqItems = [
   },
   {
     question: "How much monthly income is 4% of $1 million?",
-    answer: `${fmtUSD(AMOUNT * 0.04)} per year is ${fmtUSD((AMOUNT * 0.04) / 12)} per month from the portfolio, before Social Security.`,
+    answer: `${fmtUSD(AMOUNT * 0.04)} per year is ${fmtMonthlyUSD((AMOUNT * 0.04) / 12)} per month from the portfolio, before Social Security.`,
   },
   {
     question: "Does retiring at 60 change how long $1 million lasts?",
@@ -104,7 +105,7 @@ export default async function HowLongWill1MillionLastPage() {
       <LongevityAmountGuide
         amount={AMOUNT}
         amountLabel="$1 million"
-        monthlySpends={[3333, 4000, 5000, 6000, 7000]}
+        monthlySpends={[(AMOUNT * 0.04) / 12, 4000, 5000, 6000, 7000]}
         uniqueHeading="$1 million and healthcare before Medicare"
         uniqueBody={
           <>
