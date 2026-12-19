@@ -16,8 +16,8 @@ export default function TermsPage() {
         <p>Last updated: {LAST_UPDATED_DISPLAY}</p>
         <p>
           These Terms of Service (&quot;Terms&quot;) govern your use of getcoastfire.com (the
-          &quot;Site&quot;), operated by Get Coast Fire (Justin McGrane) (&quot;Coast&quot;,
-          &quot;we&quot;, &quot;us&quot;). By using the Site, you agree to these Terms.
+          &quot;Site&quot;), operated by Coast (Justin McGrane) (&quot;we&quot;, &quot;us&quot;).
+          By using the Site, you agree to these Terms.
         </p>
 
         <h2>Use of the calculators</h2>
@@ -71,8 +71,8 @@ export default function TermsPage() {
 
         <h2>Intellectual property</h2>
         <p>
-          The Site, including its design, text, calculators, charts, and software, belongs to Get
-          Coast Fire or its licensors. You may use the calculators for personal, non-commercial
+          The Site, including its design, text, calculators, charts, and software, belongs to Coast
+          or its licensors. You may use the calculators for personal, non-commercial
           purposes. You may embed the Coast FIRE calculator widget on another site as described on
           our embed page, provided you keep the required attribution link. You may not copy, modify,
           resell, or reverse engineer the Site except as allowed by applicable law.
@@ -87,7 +87,7 @@ export default function TermsPage() {
 
         <h2>Limitation of liability</h2>
         <p>
-          To the fullest extent permitted by law, Get Coast Fire and Justin McGrane will not be
+          To the fullest extent permitted by law, Coast and Justin McGrane will not be
           liable for any indirect, incidental, special, consequential, or punitive damages, or for
           any loss of profits, data, or goodwill, arising from your use of the Site or reliance on
           calculator results. Our total liability for any claim relating to the Site or Premium is
@@ -115,7 +115,7 @@ export default function TermsPage() {
 
         <h2>Contact</h2>
         <p>
-          Get Coast Fire
+          Coast
           <br />
           Justin McGrane
           <br />

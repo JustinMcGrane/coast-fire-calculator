@@ -73,7 +73,8 @@ export default async function CoastFireRetirementPage({
       />
       <Hero
         eyebrow="Coast FIRE Calculator — Retirement Edition"
-        heading="Coast FIRE Calculator for Retirement: Even Close to Retirement"
+        title="Coast fire, even"
+        emphasis="close to retirement"
         subhead="If retirement is 10-15 years out rather than 30, the math still works the same way — just with less runway. See whether your current savings can already coast the rest of the way."
       />
       <CoastCalculator

@@ -58,7 +58,9 @@ export default async function BaristaFireCalculatorPage() {
       />
       <Hero
         eyebrow="Barista FIRE Calculator"
-        heading="Barista FIRE Calculator: Bridge to Full Retirement"
+        title="Bridge to"
+        emphasis="full retirement."
+        suffix=""
         subhead="See if part-time income plus a partial withdrawal from your savings still gets you to your full retirement number — free, unlimited, no account required."
       />
       <BaristaCalculator isSignedIn={!!user} />

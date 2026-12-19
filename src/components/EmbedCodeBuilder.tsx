@@ -100,7 +100,6 @@ export default function EmbedCodeBuilder() {
           src={previewSrc}
           title="Coast FIRE Calculator embed preview"
           width="100%"
-          height={height}
           loading="lazy"
         />
         <label className="embed-code-label" htmlFor="embed-code">
