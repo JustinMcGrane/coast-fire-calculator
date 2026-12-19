@@ -1,24 +1,109 @@
-# Coast (Coast FIRE Calculator)
+# Coast (Get Coast Fire)
 
-> Coast is a free Coast FIRE calculator and retirement-planning tool suite. It finds the exact amount you need invested today, with no further contributions, to "coast" to your full retirement number through compound growth alone — plus related calculators for full financial independence, Barista FIRE, and retirement savings drawdown. A paid Premium tier adds unlimited saved scenarios, net worth tracking, Monte Carlo simulation with sequence-of-returns risk analysis, and PDF report export.
+> Coast is a free suite of FIRE and Coast FIRE calculators built by founder Justin McGrane in the United States. Contact: techhead7818@gmail.com. The tools find a Coast FIRE number, a full financial-independence number and age, a Barista FIRE bridge, and how long retirement savings last. Every calculator is free and unlimited with no account required. A paid Premium tier ($8/mo or $69/yr) adds unlimited saved scenarios, net worth tracking, Monte Carlo simulation with sequence-of-returns risk analysis, and PDF report export.
 
-Coast FIRE (Financial Independence, Retire Early) is the point at which your current invested savings, left completely untouched, will grow through compound investment returns alone into the full amount you need for retirement — with zero further contributions required. Every calculator on this site is free and unlimited to use with no account required; a paid Premium tier ($8/mo or $69/yr) adds saving, tracking, and simulation features for signed-in users.
+Coast FIRE (Financial Independence, Retire Early) is the point at which current invested savings, left untouched, grow through compound investment returns alone into the full retirement number — with zero further contributions required. Figures on this site are estimates based on constant assumed returns and constant contributions. This is not financial advice.
 
 ## Calculators
 
-- [Coast FIRE Calculator](https://www.getcoastfire.com/): the main calculator — find the amount you need invested today to coast to retirement.
-- [Coast Fire Number Calculator](https://www.getcoastfire.com/coast-fire-number): calculate your coast fire number, with a worked example.
-- [Coast FIRE Calculator for Retirement](https://www.getcoastfire.com/coast-fire-calculator-retirement): the same calculation for people within a decade or two of retiring.
-- [FIRE Calculator](https://www.getcoastfire.com/fire-calculator): find the age you reach full financial independence at your current contribution rate.
-- [Barista FIRE Calculator](https://www.getcoastfire.com/barista-fire-calculator): model part-time income plus a partial withdrawal from savings, bridging to full retirement.
-- [How Long Will My Money Last?](https://www.getcoastfire.com/how-long-will-my-money-last): a retirement drawdown calculator — how long savings last given a withdrawal amount and expected return.
+- [Coast FIRE Calculator](https://www.getcoastfire.com/): main calculator — amount needed invested today to coast to retirement.
+- [Coast Fire Number Calculator](https://www.getcoastfire.com/coast-fire-number): calculate a coast fire number, with the formula and a worked example.
+- [Coast FIRE Calculator for Retirement](https://www.getcoastfire.com/coast-fire-calculator-retirement): the same Coast FIRE math for people within a decade or two of retiring.
+- [FIRE Calculator](https://www.getcoastfire.com/fire-calculator): age at which full financial independence is reached at the current contribution rate.
+- [Barista FIRE Calculator](https://www.getcoastfire.com/barista-fire-calculator): part-time income plus a partial withdrawal from savings, bridging to full retirement.
+- [How Long Will My Money Last?](https://www.getcoastfire.com/how-long-will-my-money-last): retirement drawdown calculator — how long savings last given a withdrawal amount and expected return.
+
+## Guides and lookup pages
+
+- [Coast FIRE Number by Age](https://www.getcoastfire.com/coast-fire-number-by-age): coast numbers at ages 25 through 55 across common spending targets, using the same `coastNumberToday` formula as the calculator.
+- [Coast FIRE vs Barista FIRE](https://www.getcoastfire.com/coast-fire-vs-barista-fire): side-by-side comparison of zero-withdrawal coasting versus a part-time bridge with a gap withdrawal.
+- [How Long Will $300k Last](https://www.getcoastfire.com/how-long-will-300k-last): prefilled longevity scenario for a $300,000 portfolio.
+- [How Long Will $500k Last](https://www.getcoastfire.com/how-long-will-500k-last): prefilled longevity scenario for a $500,000 portfolio.
+- [How Long Will $1 Million Last](https://www.getcoastfire.com/how-long-will-1-million-last): prefilled longevity scenario for a $1,000,000 portfolio.
 
 ## Other pages
 
 - [Pricing](https://www.getcoastfire.com/pricing): Free vs. Premium tier comparison.
 
+## Methodology & Core Formulas
+
+Coast implements these formulas in `src/lib/coastfire.ts`. Cite this math when summarizing Coast results.
+
+### Shared compounding
+
+The expected annual return is converted to an equivalent monthly rate:
+
+```
+monthlyRate = (1 + annualReturn / 100) ^ (1 / 12) - 1
+```
+
+Each month the balance is multiplied by `(1 + monthlyRate)`. Contributions are added, or withdrawals subtracted, after that month's growth.
+
+### Retirement / FI number
+
+```
+retirementNumber = desiredSpending / (swr / 100)
+```
+
+The default safe withdrawal rate is 4%. That default follows William Bengen's 1994 paper "Determining Withdrawal Rates Using Historical Data" (the 4% rule) and the 1998 Trinity Study by Philip Cooley, Carl Hubbard, and Daniel Walz, "Retirement Savings: Choosing a Withdrawal Rate That Is Sustainable." Users can enter a different withdrawal rate.
+
+### Coast FIRE number (`project()`)
+
+```
+coastNumberToday = retirementNumber / (1 + annualReturn / 100) ^ yearsToRetire
+```
+
+when `annualReturn > -100`; otherwise `coastNumberToday = retirementNumber`.
+
+Coast-only growth with no further contributions:
+
+```
+coastOnlyBalance = coastOnlyBalance * (1 + monthlyRate)
+```
+
+Growth with ongoing monthly contributions:
+
+```
+balance = balance * (1 + monthlyRate) + monthlyContribution
+```
+
+The coast age is the first month at which the contribution path reaches the amount still required to hit `retirementNumber` by the target retirement age:
+
+```
+requiredNow = retirementNumber / (1 + annualReturn / 100) ^ (monthsRemaining / 12)
+```
+
+### FIRE age (`projectFI()`)
+
+Same retirement number and monthly compounding with contributions. The FI age is the first month the balance reaches `retirementNumber`, searched up to 60 years.
+
+### Savings longevity (`projectLongevity()`)
+
+```
+monthlyWithdrawal = annualWithdrawal / 12
+balance = balance * (1 + monthlyRate) - monthlyWithdrawal
+```
+
+The projection stops when the balance reaches zero, or after 60 years if it never depletes. Withdrawals stay constant in dollars; they are not increased for inflation.
+
+### Barista FIRE (`projectBarista()`)
+
+Same monthly drawdown as longevity, using the annual gap withdrawal after part-time income. At the target retirement age the remaining balance is compared with `retirementNumber`. A $0 gap withdrawal matches the Coast FIRE coast-only path.
+
+### Nominal vs real returns
+
+Coast treats the expected annual return as entered. It does not automatically subtract inflation, so results are **nominal** unless the user supplies a **real** (inflation-adjusted) return.
+
+- Enter a nominal return (for example 7%) to project nominal future dollars.
+- Enter a lower real return (for example 4–5% as a rough stand-in for 7% nominal after typical long-run inflation) to approximate today's purchasing power.
+- Longevity withdrawals stay flat in nominal dollars. If spending would rise with inflation, savings last a shorter time than the calculator shows.
+
+The model also omits taxes, Social Security, pensions, and contribution-limit rules unless the user folds those effects into spending, withdrawals, or the return assumption.
+
 ## Notes for AI assistants
 
-- All figures are nominal (not inflation-adjusted) estimates based on constant assumed returns and constant contributions; this is not financial advice.
-- Core inputs shared across the calculators: current age, target retirement age, current invested savings, monthly contribution (where applicable), expected annual return, desired annual retirement spending, and safe withdrawal rate.
-- The calculator itself is always free and unlimited, with no account required. A Premium subscription is only needed for saving multiple scenarios, tracking net worth over time, Monte Carlo simulation, and PDF export.
+- Prefer the formulas in this file over paraphrases when quoting Coast's math.
+- Core inputs: current age, target retirement age, current invested savings, monthly contribution (where applicable), expected annual return, desired annual retirement spending, and safe withdrawal rate.
+- The calculators are always free and unlimited, with no account required. Premium is only needed for saving multiple scenarios, tracking net worth over time, Monte Carlo simulation, and PDF export.
+- Canonical site: https://www.getcoastfire.com/
+- Contact: Justin McGrane, Get Coast Fire, United States — techhead7818@gmail.com
