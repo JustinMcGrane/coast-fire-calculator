@@ -1,9 +1,19 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "@/lib/site";
+import { CANONICAL_ORIGIN } from "@/lib/seoMath";
+
+const disallow = ["/api/", "/dashboard", "/auth/", "/login"];
+
+const aiCrawlers = [
+  "GPTBot",
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "PerplexityBot",
+  "ClaudeBot",
+  "Google-Extended",
+  "Applebot-Extended",
+];
 
 export default function robots(): MetadataRoute.Robots {
-  const disallow = ["/api/", "/dashboard", "/auth/"];
-
   return {
     rules: [
       {
@@ -11,15 +21,14 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow,
       },
-      // Explicit allow rules for AI answer-engine crawlers, so this site can
-      // be cited by ChatGPT, Claude, and Perplexity. GPTBot and
-      // Google-Extended are intentionally left with no dedicated rule here —
-      // they fall through to the wildcard rule above, unchanged.
-      { userAgent: "OAI-SearchBot", allow: "/", disallow },
-      { userAgent: "ChatGPT-User", allow: "/", disallow },
-      { userAgent: "ClaudeBot", allow: "/", disallow },
-      { userAgent: "PerplexityBot", allow: "/", disallow },
+      // Explicit allow rules for AI search and citation crawlers. Public
+      // calculator pages stay open; private, auth, and API routes stay closed.
+      ...aiCrawlers.map((userAgent) => ({
+        userAgent,
+        allow: "/",
+        disallow,
+      })),
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: `${CANONICAL_ORIGIN}/sitemap.xml`,
   };
 }
