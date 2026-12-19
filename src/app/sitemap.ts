@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/how-long-will-300k-last",
     "/how-long-will-500k-last",
     "/how-long-will-1-million-last",
+    "/embed",
   ];
 
   return routes.map((route) => ({

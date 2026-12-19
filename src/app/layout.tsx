@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter, IBM_Plex_Mono } from "next/font/google";
+import { headers } from "next/headers";
 import "./globals.css";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
@@ -52,14 +53,17 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
+  const pathname = headers().get("x-pathname") ?? "";
+  const isEmbedWidget = pathname.startsWith("/embed/");
+
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable} ${plexMono.variable}`}>
       <body>
         <OrganizationSchema />
         <ReferralTracker />
-        <SiteHeader />
+        {!isEmbedWidget && <SiteHeader />}
         {children}
-        <SiteFooter />
+        {!isEmbedWidget && <SiteFooter />}
       </body>
     </html>
   );

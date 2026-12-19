@@ -5,6 +5,7 @@ import CoastCalculator from "@/components/CoastCalculator";
 import Faq from "@/components/Faq";
 import { createClient } from "@/lib/supabase/server";
 import { fmtUSD } from "@/lib/coastfire";
+import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata: Metadata = {
   title: "Coast Fire Number Calculator — Calculate Your Coast Fire Number",
@@ -51,7 +52,7 @@ const faqItems = [
   },
 ];
 
-export default async function CoastFireNumberPage() {
+export default async function CoastFireNumberPage({ searchParams }: { searchParams?: SearchParams }) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -68,7 +69,7 @@ export default async function CoastFireNumberPage() {
         emphasis="coast fire number"
         subhead="Your coast fire number is the specific dollar amount you need invested today — untouched — to coast to your retirement target. Plug in your numbers below to calculate it."
       />
-      <CoastCalculator isSignedIn={!!user} />
+      <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
 
       <div className="content-section">
         <h2>How to calculate your coast fire number</h2>

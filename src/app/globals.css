@@ -390,6 +390,115 @@ button:disabled {
   padding: 0 24px;
 }
 
+.share-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+.share-row-hint {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.embed-cta {
+  max-width: 1040px;
+  margin: 18px auto 0;
+  padding: 0 24px;
+  text-align: right;
+}
+.embed-cta a {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-decoration: none;
+}
+.embed-cta a:hover {
+  color: var(--gold-soft);
+}
+
+.embed-builder {
+  display: grid;
+  gap: 20px;
+}
+.embed-toggle-row {
+  display: flex;
+  gap: 10px;
+}
+.embed-preview-frame {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-deep);
+}
+.embed-code-label {
+  display: block;
+  margin: 20px 0 8px;
+  font-size: 12.5px;
+  font-family: var(--font-plex-mono), monospace;
+  letter-spacing: 0.03em;
+  color: var(--text-muted);
+}
+.embed-code {
+  width: 100%;
+  background: var(--bg-panel);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--text);
+  font-family: var(--font-plex-mono), monospace;
+  font-size: 13px;
+  padding: 14px;
+  resize: vertical;
+}
+
+body:has(.embed-widget) {
+  padding-bottom: 0;
+}
+body:has(.embed-theme-light) {
+  background: #f4f0e6;
+}
+
+.embed-widget {
+  min-height: 100vh;
+  padding: 16px 0 24px;
+}
+.embed-widget .wrap {
+  padding: 0 16px;
+}
+.embed-widget .panel,
+.embed-widget .results-panel {
+  padding: 22px;
+}
+.embed-widget .foot-note {
+  margin-top: 28px;
+}
+.embed-attribution {
+  max-width: 1040px;
+  margin: 20px auto 0;
+  padding: 0 16px;
+  text-align: center;
+  font-size: 13px;
+}
+.embed-attribution a {
+  color: var(--gold-soft);
+}
+
+.embed-theme-light {
+  --bg-deep: #f4f0e6;
+  --bg-panel: #fffdf8;
+  --bg-panel-2: #f7f1e4;
+  --text: #1b2833;
+  --text-muted: #5c6d78;
+  --line: rgba(27, 40, 51, 0.12);
+  --gold-soft: #b5761d;
+  background: var(--bg-deep);
+  color: var(--text);
+}
+.embed-theme-light input[type="number"] {
+  background: #fff;
+  color: var(--text);
+}
+
 .sun-marker {
   transition: cx 0.4s ease, cy 0.4s ease;
 }

@@ -13,6 +13,7 @@ import {
   formatYearsPhrase,
   longevityFor,
 } from "@/lib/seoMath";
+import { parseLongevityShareParams, type SearchParams } from "@/lib/shareParams";
 
 const AMOUNT = 1000000;
 const PAGE_PATH = "/how-long-will-1-million-last";
@@ -81,7 +82,11 @@ const faqItems = [
   },
 ];
 
-export default async function HowLongWill1MillionLastPage() {
+export default async function HowLongWill1MillionLastPage({
+  searchParams,
+}: {
+  searchParams?: SearchParams;
+}) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -101,7 +106,10 @@ export default async function HowLongWill1MillionLastPage() {
         suffix=""
         subhead="A $1,000,000 retirement portfolio, prefilled at a 4% withdrawal. Test spending, returns, and the cost of retiring before Medicare."
       />
-      <LongevityCalculator initialInputs={prefilled} isSignedIn={!!user} />
+      <LongevityCalculator
+        initialInputs={parseLongevityShareParams(searchParams, prefilled)}
+        isSignedIn={!!user}
+      />
       <LongevityAmountGuide
         amount={AMOUNT}
         amountLabel="$1 million"

@@ -5,6 +5,7 @@ import FireCalculator from "@/components/FireCalculator";
 import Faq from "@/components/Faq";
 import { fmtUSD } from "@/lib/coastfire";
 import { createClient } from "@/lib/supabase/server";
+import { parseFiShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata: Metadata = {
   title: "FIRE Calculator — Find Your Financial Independence Number",
@@ -47,7 +48,7 @@ const faqItems = [
   },
 ];
 
-export default async function FireCalculatorPage() {
+export default async function FireCalculatorPage({ searchParams }: { searchParams?: SearchParams }) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -62,7 +63,7 @@ export default async function FireCalculatorPage() {
         suffix=" number."
         subhead="See the age you reach financial independence at your current savings rate, and the exact number you need invested to get there. Free, unlimited, no account required."
       />
-      <FireCalculator isSignedIn={!!user} />
+      <FireCalculator initialInputs={parseFiShareParams(searchParams)} isSignedIn={!!user} />
 
       <div className="content-section">
         <h2>How this FIRE calculator works</h2>

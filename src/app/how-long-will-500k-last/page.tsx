@@ -14,6 +14,7 @@ import {
   formatYearsPhrase,
   longevityFor,
 } from "@/lib/seoMath";
+import { parseLongevityShareParams, type SearchParams } from "@/lib/shareParams";
 
 const AMOUNT = 500000;
 const PAGE_PATH = "/how-long-will-500k-last";
@@ -82,7 +83,11 @@ const faqItems = [
   },
 ];
 
-export default async function HowLongWill500kLastPage() {
+export default async function HowLongWill500kLastPage({
+  searchParams,
+}: {
+  searchParams?: SearchParams;
+}) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -102,7 +107,10 @@ export default async function HowLongWill500kLastPage() {
         suffix=""
         subhead="A $500,000 retirement portfolio, prefilled at a 4% withdrawal. Test monthly spending, returns, and a part-time income bridge."
       />
-      <LongevityCalculator initialInputs={prefilled} isSignedIn={!!user} />
+      <LongevityCalculator
+        initialInputs={parseLongevityShareParams(searchParams, prefilled)}
+        isSignedIn={!!user}
+      />
       <LongevityAmountGuide
         amount={AMOUNT}
         amountLabel="$500,000"
