@@ -1,23 +1,23 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Hero from "@/components/Hero";
 import LongevityCalculator from "@/components/LongevityCalculator";
 import Faq from "@/components/Faq";
+import CalculatorSchema from "@/components/CalculatorSchema";
+import ContentTable from "@/components/ContentTable";
+import LastUpdated from "@/components/LastUpdated";
 import { fmtUSD } from "@/lib/coastfire";
 import { createClient } from "@/lib/supabase/server";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
   title: "How Long Will My Money Last? — Retirement Savings Calculator",
   description:
-    "Free calculator — no signup needed. See exactly how long your retirement savings will last, with a chart of your balance over time.",
-  alternates: { canonical: "/how-long-will-my-money-last" },
-  openGraph: {
-    title: "How Long Will My Money Last? — Retirement Savings Calculator",
-    description:
-      "Free, no signup needed — see exactly how long your retirement savings will last.",
-    url: "/how-long-will-my-money-last",
-  },
-};
+    "Free retirement savings calculator, no signup. See how long your money will last at your withdrawal amount and expected return, with a balance chart.",
+  path: "/how-long-will-my-money-last",
+  ogTitle: "How Long Will My Money Last? — Retirement Savings Calculator | Coast",
+  ogDescription:
+    "Free, no signup needed — see exactly how long your retirement savings will last.",
+});
 
 const faqItems = [
   {
@@ -50,11 +50,15 @@ export default async function HowLongWillMyMoneyLastPage() {
 
   return (
     <>
+      <CalculatorSchema
+        idPath="/how-long-will-my-money-last"
+        name="How Long Will My Money Last? Retirement Savings Calculator"
+        urlPath="/how-long-will-my-money-last"
+        description="Free retirement savings calculator. See how long your savings will last at your withdrawal amount and expected return."
+      />
       <Hero
         eyebrow="Retirement Savings Calculator"
-        title="How long will"
-        emphasis="your money last?"
-        suffix=""
+        heading="How long will your money last?"
         subhead="See exactly how long your retirement savings will last, given your withdrawal amount and expected return — with a chart showing your balance over time."
       />
       <LongevityCalculator isSignedIn={!!user} />
@@ -81,8 +85,117 @@ export default async function HowLongWillMyMoneyLastPage() {
           reach your number, see our <Link href="/">Coast FIRE calculator</Link> or the general{" "}
           <Link href="/fire-calculator">FIRE calculator</Link>.
         </p>
+
+        <h2>How long savings last by withdrawal rate and return</h2>
+        <p>
+          The table starts with $1,000,000 at age 60. Each cell shows two numbers:{" "}
+          <strong>years the money lasts with a fixed withdrawal</strong> (what this calculator
+          assumes) / <strong>years it lasts if the withdrawal rises 3% a year with inflation</strong>.
+          &quot;60+&quot; means the balance doesn&apos;t run out within the calculator&apos;s 60-year
+          window.
+        </p>
+        <ContentTable
+          headers={[
+            "Annual withdrawal (share of $1,000,000)",
+            "3% return",
+            "4% return",
+            "5% return (page default)",
+            "6% return",
+          ]}
+          rows={[
+            ["$30,000 (3.0%)", "60+ / 33.9", "60+ / 41.1", "60+ / 54.9", "60+ / 60+"],
+            ["$40,000 (4.0%)", "45.6 / 25.4", "60+ / 29.2", "60+ / 34.9", "60+ / 45.7"],
+            ["$45,000 (4.5%)", "36.3 / 22.6", "52.7 / 25.5", "60+ / 29.7", "60+ / 36.5"],
+            ["$50,000 (5.0%)", "30.3 / 20.3", "39.3 / 22.7", "60+ / 25.8", "60+ / 30.6"],
+            ["$60,000 (6.0%)", "23.0 / 17.0", "27.2 / 18.5", "34.6 / 20.6", "60+ / 23.2"],
+            ["$70,000 (7.0%)", "18.7 / 14.6", "21.1 / 15.7", "24.6 / 17.1", "30.9 / 18.8"],
+            ["$80,000 (8.0%)", "15.7 / 12.8", "17.2 / 13.6", "19.4 / 14.6", "22.5 / 15.8"],
+          ]}
+        />
+        <p>
+          With the page defaults ($45,000 a year, 5% return), the fixed withdrawal lasts 60+ years.
+          If that withdrawal rises 3% a year, the same savings run out after about 29.7 years,
+          around age 89.7. The fixed-withdrawal result can look safer than an inflation-adjusted
+          plan.
+        </p>
+
+        <h2>Inflation and real returns</h2>
+        <p>
+          This calculator uses a fixed nominal withdrawal. It doesn&apos;t raise your spending each
+          year for inflation. Over a long retirement, that matters: at 3% inflation, a $45,000
+          withdrawal becomes $58,715 in year 10, $78,908 in year 20, and $106,045 in year 30.
+        </p>
+        <p>Two ways to get a more realistic answer:</p>
+        <ul>
+          <li>
+            <strong>Lower the return.</strong> Enter a real return instead of a nominal one. Real
+            return = (1 + nominal return) ÷ (1 + inflation) − 1. For example, a 5% nominal return
+            with 3% inflation is about a 1.9% real return. This approximates inflation-adjusted
+            withdrawals.
+          </li>
+          <li>
+            <strong>Test a higher withdrawal.</strong> Enter the spending you expect later in
+            retirement, not just this year&apos;s spending.
+          </li>
+        </ul>
+        <ContentTable
+          headers={["Nominal return", "Inflation", "Real return"]}
+          rows={[
+            ["4%", "3%", "0.97%"],
+            ["5%", "2%", "2.9%"],
+            ["5%", "3%", "1.9%"],
+            ["6%", "3%", "2.9%"],
+          ]}
+        />
+
+        <h2>Withdrawal rates compared</h2>
+        <ContentTable
+          headers={["Initial withdrawal rate", "What it means on $1,000,000", "Notes"]}
+          rows={[
+            ["3%", "$30,000/year", "More conservative. Often considered for retirements longer than 30 years."],
+            ["3.5%", "$35,000/year", "A middle ground some early retirees use."],
+            ["4%", "$40,000/year", "The traditional starting point from the 4% rule, based on 30-year retirements."],
+            ["5%", "$50,000/year", "Higher spending. Leaves less margin if markets fall early."],
+            ["6%", "$60,000/year", "Aggressive for a long retirement."],
+          ]}
+        />
+        <p>
+          The 4% rule assumes withdrawals rise with inflation each year. This calculator keeps the
+          withdrawal fixed, so compare the two columns in the table above before relying on a rule
+          of thumb.
+        </p>
+
+        <h2>Common mistakes</h2>
+        <ul>
+          <li>
+            <strong>Treating a fixed withdrawal as inflation-proof.</strong> Prices rise, and a
+            withdrawal that works today may not cover the same lifestyle in 15 years.
+          </li>
+          <li>
+            <strong>Using an average return as if it happens every year.</strong> A market drop
+            early in retirement does more damage than the same drop later, because you&apos;re
+            withdrawing while the balance is down.
+          </li>
+          <li>
+            <strong>Leaving out taxes.</strong> Withdrawals from tax-deferred accounts are usually
+            taxable, so the amount you can spend may be less than the amount you withdraw.
+          </li>
+          <li>
+            <strong>Ignoring one-time costs.</strong> Healthcare, home repairs, and family support
+            can create large withdrawals in a single year.
+          </li>
+          <li>
+            <strong>Assuming Social Security starts at retirement.</strong> If it starts later,
+            savings may have to carry more of the early years.
+          </li>
+        </ul>
+        <p>
+          Still building toward retirement? See the <Link href="/">Coast FIRE calculator</Link> or
+          the <Link href="/fire-calculator">FIRE calculator</Link>.
+        </p>
       </div>
 
+      <LastUpdated />
       <Faq items={faqItems} />
     </>
   );

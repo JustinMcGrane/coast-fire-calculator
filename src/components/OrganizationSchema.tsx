@@ -11,6 +11,7 @@ export default function OrganizationSchema() {
         "@type": "Organization",
         "@id": `${SITE_URL}/#organization`,
         name: SITE_NAME,
+        alternateName: "Coast FIRE",
         url: SITE_URL,
         description:
           "Coast builds free, unlimited Coast FIRE, FIRE, Barista FIRE, and retirement-drawdown calculators.",

@@ -1,21 +1,21 @@
-import type { Metadata } from "next";
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import CoastCalculator from "@/components/CoastCalculator";
 import Faq from "@/components/Faq";
+import CalculatorSchema from "@/components/CalculatorSchema";
+import ContentTable from "@/components/ContentTable";
+import LastUpdated from "@/components/LastUpdated";
 import { createClient } from "@/lib/supabase/server";
 import { fmtUSD } from "@/lib/coastfire";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Coast Fire Number Calculator — Calculate Your Coast Fire Number",
+export const metadata = pageMetadata({
+  title: "How to Calculate Your Coast FIRE Number: Formula & Example",
   description:
-    "Free coast fire number calculator — no signup needed. Find the exact dollar amount you need invested today to coast to retirement, with a worked example.",
-  alternates: { canonical: "/coast-fire-number" },
-  openGraph: {
-    title: "Coast Fire Number Calculator",
-    description: "Free, no signup needed — calculate the exact amount you need invested today to coast to retirement.",
-    url: "/coast-fire-number",
-  },
-};
+    "How to calculate your Coast FIRE number step by step: the formula, a worked example ($197,051 today for $60,000/year at 60), and a free calculator.",
+  path: "/coast-fire-number",
+  ogTitle: "How to Calculate Your Coast FIRE Number: Formula & Example | Coast",
+});
 
 const faqItems = [
   {
@@ -50,6 +50,11 @@ const faqItems = [
   },
 ];
 
+function coastNumberAtAge(currentAge: number, retireAge: number, retirementNumber: number, annualReturn: number) {
+  const years = Math.max(retireAge - currentAge, 0);
+  return retirementNumber / Math.pow(1 + annualReturn / 100, years);
+}
+
 export default async function CoastFireNumberPage() {
   const supabase = await createClient();
   const {
@@ -58,19 +63,25 @@ export default async function CoastFireNumberPage() {
 
   const exampleRetirementNumber = 60000 / (4 / 100);
   const exampleCoastNumber = exampleRetirementNumber / Math.pow(1.07, 30);
+  const ages = [30, 35, 40, 45, 50, 55];
 
   return (
     <>
+      <CalculatorSchema
+        idPath="/coast-fire-number"
+        name="Coast FIRE Number"
+        urlPath="/coast-fire-number"
+        description="How to calculate your Coast FIRE number with the formula, a worked example, and a free calculator."
+      />
       <Hero
-        eyebrow="Coast Fire Number Calculator"
-        title="Calculate your"
-        emphasis="coast fire number"
-        subhead="Your coast fire number is the specific dollar amount you need invested today — untouched — to coast to your retirement target. Plug in your numbers below to calculate it."
+        eyebrow="Coast FIRE Number"
+        heading="How to Calculate Your Coast FIRE Number"
+        subhead="Your coast fire number is the specific dollar amount you need invested today — untouched — to coast to your retirement target. Use the formula below, then plug in your numbers with the calculator."
       />
       <CoastCalculator isSignedIn={!!user} />
 
       <div className="content-section">
-        <h2>How to calculate your coast fire number</h2>
+        <h2>What is my coast fire number?</h2>
         <p>
           Your coast fire number is the exact dollar amount you need invested today — with no
           further contributions — for compound growth alone to carry it to your full retirement
@@ -78,6 +89,19 @@ export default async function CoastFireNumberPage() {
           <strong>retirement number</strong> (desired annual spending divided by your safe
           withdrawal rate), then discount that number back to today using your expected annual
           return, compounded over the years remaining until retirement.
+        </p>
+        <p>
+          If you want the interactive tool first, use the <Link href="/">Coast FIRE calculator</Link>
+          . This page walks through the formula and a worked example so you can see how the number
+          is calculated.
+        </p>
+
+        <h2>Coast fire number formula</h2>
+        <p>
+          <strong>Retirement number</strong> = desired annual spending ÷ safe withdrawal rate
+          <br />
+          <strong>Coast FIRE number</strong> = retirement number ÷ (1 + expected annual return)
+          <sup>years until retirement</sup>
         </p>
         <h3>Worked example</h3>
         <p>
@@ -96,6 +120,22 @@ export default async function CoastFireNumberPage() {
           7% return, would grow into the full {fmtUSD(exampleRetirementNumber)} needed to retire on
           $60,000/year. The calculator above does this same math instantly with your own numbers.
         </p>
+
+        <h2>Coast fire number by age</h2>
+        <p>
+          The same $60,000/year spending target, 4% withdrawal rate, 7% expected return, and
+          retirement at 60 produce a different coast number at each current age, because fewer years
+          of compounding remain as you get closer to retirement.
+        </p>
+        <ContentTable
+          headers={["Current age", "Years to 60", "Coast FIRE number"]}
+          rows={ages.map((age) => [
+            String(age),
+            String(60 - age),
+            fmtUSD(coastNumberAtAge(age, 60, exampleRetirementNumber, 7)),
+          ])}
+        />
+
         <h3>What your coast fire number actually means</h3>
         <p>
           Your coast fire number isn&apos;t a finish line for saving — it&apos;s a threshold. Below it,
@@ -123,6 +163,7 @@ export default async function CoastFireNumberPage() {
         </p>
       </div>
 
+      <LastUpdated />
       <Faq items={faqItems} />
     </>
   );

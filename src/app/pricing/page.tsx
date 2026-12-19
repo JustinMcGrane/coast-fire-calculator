@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
 import { getIsPremium } from "@/lib/subscription";
 import UpgradeButtons from "@/components/UpgradeButtons";
 import Faq from "@/components/Faq";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Premium",
+export const metadata = pageMetadata({
+  title: "Coast FIRE Premium Pricing: Free vs. Premium",
   description:
-    "Coast FIRE Premium: unlimited saved scenarios with side-by-side comparison, net worth check-ins with actual-vs-projected tracking, and Monte Carlo probability bands.",
-  alternates: { canonical: "/pricing" },
-};
+    "Coast FIRE Premium pricing: $8/mo or $69/yr for unlimited saved scenarios, net worth tracking, Monte Carlo bands, and PDF export. Calculators stay free.",
+  path: "/pricing",
+  ogTitle: "Coast FIRE Premium Pricing: Free vs. Premium | Coast",
+});
 
 const faqItems = [
   {

@@ -4,14 +4,18 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <span>© {new Date().getFullYear()} Coast. Estimates only, not financial advice.</span>
-      <span style={{ display: "flex", gap: "16px" }}>
-        <Link href="/coast-fire-number">Coast number</Link>
-        <Link href="/coast-fire-calculator-retirement">Retirement</Link>
+      <nav className="site-footer-nav" aria-label="Footer">
+        <Link href="/coast-fire-number">Coast FIRE number</Link>
+        <Link href="/coast-fire-calculator-retirement">Coast FIRE near retirement</Link>
         <Link href="/fire-calculator">FIRE calculator</Link>
-        <Link href="/how-long-will-my-money-last">Savings longevity</Link>
-        <Link href="/barista-fire-calculator">Barista FIRE</Link>
+        <Link href="/how-long-will-my-money-last">How long will my money last</Link>
+        <Link href="/barista-fire-calculator">Barista FIRE calculator</Link>
         <Link href="/pricing">Premium</Link>
-      </span>
+        <Link href="/about">About</Link>
+        <Link href="/contact">Contact</Link>
+        <Link href="/privacy">Privacy Policy</Link>
+        <Link href="/terms">Terms of Service</Link>
+      </nav>
     </footer>
   );
 }

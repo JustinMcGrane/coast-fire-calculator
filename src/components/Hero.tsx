@@ -1,13 +1,15 @@
 export default function Hero({
   eyebrow,
+  heading,
   title,
   emphasis,
   suffix = ".",
   subhead,
 }: {
   eyebrow: string;
-  title: string;
-  emphasis: string;
+  heading?: string;
+  title?: string;
+  emphasis?: string;
   suffix?: string;
   subhead: string;
 }) {
@@ -15,8 +17,14 @@ export default function Hero({
     <div className="hero">
       <div className="hero-eyebrow">{eyebrow}</div>
       <h1>
-        {title} <em>{emphasis}</em>
-        {suffix}
+        {heading ? (
+          heading
+        ) : (
+          <>
+            {title} <em>{emphasis}</em>
+            {suffix}
+          </>
+        )}
       </h1>
       <p>{subhead}</p>
       <div className="horizon">
