@@ -80,7 +80,8 @@ export default async function BaristaFireCalculatorPage() {
         <h3>Looking for a different scenario?</h3>
         <p>
           If you want zero withdrawals while coasting, see our{" "}
-          <Link href="/">Coast FIRE calculator</Link>. If you&apos;re past full retirement and
+          <Link href="/">Coast FIRE calculator</Link>. For a side-by-side of the two paths, see{" "}
+          <Link href="/coast-fire-vs-barista-fire">Coast FIRE vs Barista FIRE</Link>. If you&apos;re past full retirement and
           drawing down entirely, see{" "}
           <Link href="/how-long-will-my-money-last">how long your money will last</Link>. For the
           general path to full financial independence, see the <Link href="/fire-calculator">FIRE calculator</Link>.

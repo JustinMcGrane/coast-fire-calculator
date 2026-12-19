@@ -102,6 +102,13 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
           <em>current</em> contribution rate — rather than what you&apos;d need today to stop
           contributing — see our <Link href="/fire-calculator">FIRE calculator</Link>.
         </p>
+        <h3>Coast FIRE number by age, or Coast vs Barista?</h3>
+        <p>
+          To look up coast numbers at 25 through 55 across common spending targets, see{" "}
+          <Link href="/coast-fire-number-by-age">Coast FIRE number by age</Link>. If you are
+          deciding between leaving investments untouched and a part-time bridge with a small
+          withdrawal, see <Link href="/coast-fire-vs-barista-fire">Coast FIRE vs Barista FIRE</Link>.
+        </p>
       </div>
 
       <Faq items={faqItems} />
