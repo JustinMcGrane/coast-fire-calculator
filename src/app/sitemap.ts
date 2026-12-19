@@ -10,6 +10,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/how-long-will-my-money-last",
     "/barista-fire-calculator",
     "/pricing",
+    "/coast-fire-number-by-age",
+    "/coast-fire-vs-barista-fire",
+    "/how-long-will-300k-last",
+    "/how-long-will-500k-last",
+    "/how-long-will-1-million-last",
   ];
 
   return routes.map((route) => ({

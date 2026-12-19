@@ -10,6 +10,8 @@ export default function SiteFooter() {
         <Link href="/fire-calculator">FIRE calculator</Link>
         <Link href="/how-long-will-my-money-last">Savings longevity</Link>
         <Link href="/barista-fire-calculator">Barista FIRE</Link>
+        <Link href="/coast-fire-number-by-age">By age</Link>
+        <Link href="/coast-fire-vs-barista-fire">Coast vs Barista</Link>
         <Link href="/pricing">Premium</Link>
       </span>
     </footer>
