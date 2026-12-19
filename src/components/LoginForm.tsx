@@ -33,14 +33,16 @@ export default function LoginForm() {
 
   if (status === "sent") {
     return (
-      <p className="status-copy" style={{ marginBottom: 0 }}>
-        Check <strong>{email}</strong> for a sign-in link.
-      </p>
+      <div className="login-form">
+        <p className="status-copy" style={{ marginBottom: 0 }}>
+          Check <strong>{email}</strong> for a sign-in link.
+        </p>
+      </div>
     );
   }
 
   return (
-    <div>
+    <div className="login-form">
       <button
         type="button"
         className="ghost"

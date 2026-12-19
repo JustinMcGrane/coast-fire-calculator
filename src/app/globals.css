@@ -647,6 +647,10 @@ body:has(.embed-theme-light) {
   margin: 0 0 16px;
   color: var(--text);
 }
+.login-panel,
+.login-form {
+  width: 100%;
+}
 .content-section code,
 .seo-guide code {
   font-family: var(--font-plex-mono), monospace;
