@@ -16,6 +16,12 @@ export const metadata: Metadata = {
       "Free embeddable Coast FIRE calculator for personal finance blogs and newsletters.",
     url: "/embed",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Embed the Coast FIRE Calculator",
+    description:
+      "Free embeddable Coast FIRE calculator for personal finance blogs and newsletters.",
+  },
 };
 
 const faqItems = [

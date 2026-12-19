@@ -1,4 +1,4 @@
-import { canonicalUrl } from "@/lib/seoMath";
+import { webApplicationSchema } from "@/lib/seo";
 
 export default function WebApplicationJsonLd({
   name,
@@ -9,20 +9,12 @@ export default function WebApplicationJsonLd({
   description: string;
   path: string;
 }) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
+  const jsonLd = webApplicationSchema({
+    idPath: path,
     name,
+    urlPath: path,
     description,
-    url: canonicalUrl(path),
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "Any",
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-    },
-  };
+  });
 
   return (
     <script

@@ -23,11 +23,13 @@ export default function PrivacyPage() {
         <h2>Information we collect</h2>
         <ul>
           <li>
-            <strong>Calculator inputs.</strong> The numbers you enter into the calculators.{" "}
-            <span className="placeholder-note">
-              [CONFIRM WHETHER INPUTS ARE STORED ON OUR SERVERS, KEPT ONLY IN YOUR BROWSER, OR SAVED
-              ONLY WHEN YOU SAVE A SCENARIO.]
-            </span>
+            <strong>Calculator inputs.</strong> The calculators run in your browser. We do not save
+            the numbers you type unless you choose to save a scenario to an account. On the Coast
+            FIRE, FIRE, and savings-longevity calculators, after you edit an input those numbers are
+            written into the page URL so you can copy a shareable link. Anyone you send that link to
+            can see the inputs in the URL. The embeddable Coast FIRE widget keeps inputs inside the
+            widget and does not rewrite the host page URL. The Barista FIRE calculator keeps inputs
+            in the browser unless you save a scenario.
           </li>
           <li>
             <strong>Account information.</strong> If you create an account, we receive your email
@@ -36,19 +38,23 @@ export default function PrivacyPage() {
           </li>
           <li>
             <strong>Saved scenarios and net worth check-ins.</strong> If you save scenarios or log
-            net worth check-ins, we store that information with your account.
+            net worth check-ins, we store that information with your account in Supabase, including
+            the calculator inputs and the headline result for each saved scenario.
           </li>
           <li>
             <strong>Payment information.</strong> Premium payments are processed by Stripe. We
-            don&apos;t receive or store your full card number. We may receive limited billing
-            details from Stripe, such as your subscription status and the last four digits of your
-            card. <span className="placeholder-note">[CONFIRM]</span>
+            don&apos;t receive or store your full card number. We store subscription status, the
+            Stripe customer and subscription identifiers, the price identifier, and the current
+            billing period end so we can manage Premium access.
           </li>
           <li>
-            <strong>Usage information.</strong>{" "}
-            <span className="placeholder-note">
-              [DESCRIBE ANY ANALYTICS, COOKIES, OR LOG DATA, OR STATE THAT NONE ARE USED.]
-            </span>
+            <strong>Usage information.</strong> We do not use third-party analytics, advertising
+            pixels, or similar tracking tools. On the first page view of a browser session, we log
+            the referring site&apos;s domain if one is present, the landing page path, and the
+            browser user agent. That log is stored in Supabase so we can see which sites and AI
+            assistants send visitors here. It does not include your IP address, and it is not tied
+            to an account. Our host, Vercel, may keep standard server logs needed to operate and
+            secure the Site.
           </li>
         </ul>
 
@@ -61,10 +67,8 @@ export default function PrivacyPage() {
             To send account emails, such as sign-in links, and Premium reminders such as quarterly
             net worth reminders, if you receive them
           </li>
+          <li>To understand which sites and AI assistants refer visitors to the Site</li>
           <li>To respond to questions you send us</li>
-          <li>
-            <span className="placeholder-note">[ADD ANY OTHER USES]</span>
-          </li>
         </ul>
 
         <h2>How we share information</h2>
@@ -77,33 +81,40 @@ export default function PrivacyPage() {
             <strong>Stripe</strong>, for payment processing and subscription billing
           </li>
           <li>
-            <strong>Supabase</strong>, for account sign-in and storing account data{" "}
-            <span className="placeholder-note">[CONFIRM]</span>
+            <strong>Supabase</strong>, for account sign-in, magic-link emails, and storing account
+            data, saved scenarios, net worth check-ins, subscription status, and referral logs
           </li>
           <li>
             <strong>Google</strong>, if you choose to sign in with Google
           </li>
           <li>
-            <strong>Vercel</strong>, which hosts the Site{" "}
-            <span className="placeholder-note">[CONFIRM]</span>
+            <strong>Vercel</strong>, which hosts the Site
           </li>
           <li>
-            <span className="placeholder-note">[ANY EMAIL, ANALYTICS, OR OTHER PROVIDERS]</span>
+            <strong>Resend</strong>, which sends quarterly net worth reminder emails to Premium
+            users
           </li>
         </ul>
         <p>We may also share information if required by law or to protect our rights and users.</p>
 
         <h2>Cookies</h2>
-        <p className="placeholder-note">
-          [DESCRIBE COOKIES USED, INCLUDING SIGN-IN SESSION COOKIES, AND HOW USERS CAN CONTROL
-          THEM.]
+        <p>
+          If you sign in, Supabase sets authentication cookies so the Site can keep you signed in
+          and refresh your session. Those cookies are required for account features such as saving
+          scenarios and managing Premium. We also use your browser&apos;s session storage to
+          remember that a referral visit was already logged during the current session; that is not
+          a cookie. We do not use advertising or third-party analytics cookies. You can block or
+          delete cookies in your browser settings. If you block authentication cookies, sign-in and
+          account features will not work. The calculators themselves still run without an account.
         </p>
 
         <h2>Data retention</h2>
         <p>
-          We keep account information for as long as your account is active, or as needed to provide
-          the service and meet legal obligations.{" "}
-          <span className="placeholder-note">[ADD RETENTION DETAILS.]</span>
+          We keep account information, saved scenarios, net worth check-ins, and subscription
+          records while your account is active. If you delete your account or send a verified
+          deletion request, we delete that account data within 30 days, except where we must keep
+          information to comply with law or to retain payment records. Referral logs are not tied to
+          an account and are kept only as operational records of visit sources.
         </p>
 
         <h2>Your choices</h2>
@@ -115,8 +126,7 @@ export default function PrivacyPage() {
 
         <h2>Children</h2>
         <p>
-          The Site isn&apos;t directed to children under{" "}
-          <span className="placeholder-note">[13 / 16]</span>, and we don&apos;t knowingly collect
+          The Site isn&apos;t directed to children under 13, and we don&apos;t knowingly collect
           personal information from them.
         </p>
 
@@ -139,8 +149,6 @@ export default function PrivacyPage() {
           Justin McGrane
           <br />
           <a href="mailto:techhead7818@gmail.com">techhead7818@gmail.com</a>
-          <br />
-          <span className="placeholder-note">[MAILING ADDRESS, IF YOU CHOOSE TO LIST ONE]</span>
         </p>
       </div>
     </div>

@@ -647,8 +647,9 @@ body:has(.embed-theme-light) {
   margin: 0 0 16px;
   color: var(--text);
 }
-.placeholder-note {
-  color: var(--gold-soft);
+.login-panel,
+.login-form {
+  width: 100%;
 }
 .content-section code,
 .seo-guide code {

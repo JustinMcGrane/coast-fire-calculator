@@ -11,11 +11,11 @@ import { pageMetadata } from "@/lib/seo";
 import { parseLongevityShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
-  title: "How Long Will My Money Last? — Retirement Savings Calculator",
+  title: "How Long Will My Money Last? Retirement Calculator",
   description:
     "Free retirement savings calculator, no signup. See how long your money will last at your withdrawal amount and expected return, with a balance chart.",
   path: "/how-long-will-my-money-last",
-  ogTitle: "How Long Will My Money Last? — Retirement Savings Calculator | Coast",
+  ogTitle: "How Long Will My Money Last? Retirement Calculator | Coast",
   ogDescription:
     "Free, no signup needed — see exactly how long your retirement savings will last.",
 });

@@ -7,9 +7,9 @@ import { ScenarioRow } from "@/lib/types";
 import { useScenarioSave } from "@/lib/useScenarioSave";
 import { ScenarioSaveRow, SavedScenariosList } from "@/components/ScenarioSaveBlock";
 import { formatHeadline } from "@/lib/scenarioDisplay";
-import { parseAndClampField } from "@/lib/fieldInput";
 import { useShareableUrl } from "@/lib/useShareableUrl";
 import ShareLinkButton from "@/components/ShareLinkButton";
+import CalculatorNumberField from "@/components/CalculatorNumberField";
 
 const FIELD_DEFS: {
   key: keyof FiInputs;
@@ -66,12 +66,6 @@ export default function FireCalculator({
     return () => window.removeEventListener("resize", onResize);
   }, [result, vals.currentAge]);
 
-  function updateField(key: keyof FiInputs, raw: string) {
-    const field = FIELD_DEFS.find((f) => f.key === key);
-    const value = parseAndClampField(raw, field?.min, field?.max);
-    setVals((prev) => ({ ...prev, [key]: value }));
-  }
-
   function handleLoad(scenario: ScenarioRow) {
     setVals(scenario.inputs as FiInputs);
     setScenarioName(scenario.name);
@@ -121,35 +115,18 @@ export default function FireCalculator({
           <p className="section-sub">Adjust anything — results update as you go.</p>
 
           {FIELD_DEFS.map((field) => (
-            <div className="field" key={field.key}>
-              <label htmlFor={`fi-${field.key}`}>{field.label}</label>
-              {field.prefix || field.suffix ? (
-                <div className="input-row">
-                  {field.prefix && <span className="prefix">{field.prefix}</span>}
-                  <input
-                    type="number"
-                    id={`fi-${field.key}`}
-                    className={field.prefix ? "has-prefix" : "has-suffix"}
-                    value={vals[field.key]}
-                    min={field.min}
-                    max={field.max}
-                    step={field.step}
-                    onChange={(e) => updateField(field.key, e.target.value)}
-                  />
-                  {field.suffix && <span className="suffix">{field.suffix}</span>}
-                </div>
-              ) : (
-                <input
-                  type="number"
-                  id={`fi-${field.key}`}
-                  value={vals[field.key]}
-                  min={field.min}
-                  max={field.max}
-                  step={field.step}
-                  onChange={(e) => updateField(field.key, e.target.value)}
-                />
-              )}
-            </div>
+            <CalculatorNumberField
+              key={field.key}
+              id={`fi-${field.key}`}
+              label={field.label}
+              value={vals[field.key]}
+              prefix={field.prefix}
+              suffix={field.suffix}
+              min={field.min}
+              max={field.max}
+              step={field.step}
+              onValueChange={(value) => setVals((prev) => ({ ...prev, [field.key]: value }))}
+            />
           ))}
         </div>
 

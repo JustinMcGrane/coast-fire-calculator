@@ -24,10 +24,7 @@ export default function ContactPage() {
           address you use to sign in. Please don&apos;t send passwords or payment card details by
           email.
         </p>
-        <p>
-          We aim to reply within{" "}
-          <span className="placeholder-note">[RESPONSE TIME, e.g. 2 business days]</span>.
-        </p>
+        <p>We aim to reply within 3–5 business days.</p>
         <p>
           For details on how we handle your information, see our{" "}
           <Link href="/privacy">Privacy Policy</Link>.
