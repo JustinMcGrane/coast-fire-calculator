@@ -87,7 +87,11 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
         emphasis="coast"
         subhead="The moment your savings can grow to retirement on their own — no more contributions required. Everything after that is just the current carrying you in."
       />
-      <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
+      <CoastCalculator
+        initialInputs={parseCoastShareParams(searchParams)}
+        isSignedIn={!!user}
+        showSaveExplainer
+      />
 
       <div className="wrap">
         <div className="content-section">

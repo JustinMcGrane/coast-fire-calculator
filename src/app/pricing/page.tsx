@@ -91,7 +91,7 @@ export default async function PricingPage() {
             <UpgradeButtons />
           ) : (
             <Link href="/login" className="primary-link">
-              Sign in to upgrade
+              Create a free account to upgrade
             </Link>
           )}
         </div>

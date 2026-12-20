@@ -71,6 +71,7 @@ export default async function HowLongWillMyMoneyLastPage({
       <LongevityCalculator
         initialInputs={parseLongevityShareParams(searchParams)}
         isSignedIn={!!user}
+        showSaveExplainer
       />
 
       <div className="content-section">

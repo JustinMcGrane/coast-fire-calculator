@@ -29,9 +29,11 @@ const FIELD_DEFS: {
 export default function LongevityCalculator({
   initialInputs = DEFAULT_LONGEVITY_INPUTS,
   isSignedIn = false,
+  showSaveExplainer = false,
 }: {
   initialInputs?: LongevityInputs;
   isSignedIn?: boolean;
+  showSaveExplainer?: boolean;
 }) {
   const [vals, setVals] = useState<LongevityInputs>(initialInputs);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -154,6 +156,7 @@ export default function LongevityCalculator({
             saveState={saveState}
             saveError={saveError}
             onSave={handleSave}
+            saveExplainer={showSaveExplainer ? "longevity" : undefined}
           />
         </div>
       </div>

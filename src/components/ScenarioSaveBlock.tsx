@@ -12,6 +12,7 @@ export function ScenarioSaveRow({
   saveState,
   saveError,
   onSave,
+  saveExplainer,
 }: {
   isSignedIn: boolean;
   scenarioName: string;
@@ -19,6 +20,7 @@ export function ScenarioSaveRow({
   saveState: SaveState;
   saveError: string;
   onSave: () => void;
+  saveExplainer?: "coast" | "longevity";
 }) {
   return (
     <>
@@ -38,6 +40,23 @@ export function ScenarioSaveRow({
           {saveState === "saving" ? "Saving…" : saveState === "saved" ? "Saved" : "Save scenario"}
         </button>
       </div>
+      {saveExplainer && (
+        <p className="section-sub" style={{ marginTop: 10, marginBottom: 0 }}>
+          Saving a scenario stores these inputs so you can reopen them later. A free account can
+          save 1 scenario.{" "}
+          {saveExplainer === "coast" ? (
+            <>
+              <a href="/pricing">Premium</a> compares saved Coast FIRE scenarios side by side and
+              shows a Monte Carlo range of outcomes.
+            </>
+          ) : (
+            <>
+              <a href="/pricing">Premium</a> adds unlimited saved scenarios. On Coast FIRE, Premium
+              also compares scenarios side by side and shows a Monte Carlo range of outcomes.
+            </>
+          )}
+        </p>
+      )}
       {!isSignedIn && (
         <p className="section-sub" style={{ marginTop: 10, marginBottom: 0 }}>
           <a href="/login">Sign in</a> to save this scenario and come back to it later — free, no
