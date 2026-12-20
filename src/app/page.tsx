@@ -49,6 +49,21 @@ const faqItems = [
     answer:
       "No. This tool provides estimates based on constant assumed returns and constant contributions; real markets are volatile and don't move in a straight line. Premium's Monte Carlo simulation shows a range of possible outcomes for that reason. Consult a financial advisor for personalized advice.",
   },
+  {
+    question: "Does this Coast FIRE calculator include Social Security?",
+    answer:
+      "No. This calculator does not take Social Security as an input and does not estimate benefits. It models invested savings only. Social Security can still matter in a Coast FIRE plan because a future benefit may cover part of retirement spending after it starts. One general approach, done outside the calculator, is to get an estimate from the Social Security Administration and lower the annual spending you enter by the amount you reasonably expect benefits to cover. That shortcut can overstate how far savings will go if you plan to retire before benefits begin, because the portfolio may need to cover full spending during the gap. Claiming age also changes the monthly amount. This is general information, not financial advice.",
+  },
+  {
+    question: "Does this calculator include a pension?",
+    answer:
+      "No. A pension is not an input. If you expect pension payments, they may reduce the spending your portfolio needs to cover once those payments begin. You can account for that outside the calculator by estimating the pension from your plan documents, then lowering desired annual spending for the years the pension is paid. Check the start date, whether payments rise with inflation, and whether a survivor benefit applies. The calculator still assumes a constant return and does not model taxes. This is general information, not financial advice.",
+  },
+  {
+    question: "Can couples use this Coast FIRE calculator?",
+    answer:
+      "Yes, as a planning estimate, but the calculator has one set of inputs and does not model two people separately. A couple can enter combined invested savings, combined monthly contributions, and combined retirement spending, using one current age and one target retirement age. That treats the household as a single plan. You can also run the calculator twice, once for each partner. It still does not include Social Security, pensions, taxes, or different retirement dates. This is general information, not financial advice.",
+  },
 ];
 
 export default async function HomePage({ searchParams }: { searchParams?: SearchParams }) {
@@ -73,7 +88,8 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
       />
       <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
 
-      <div className="content-section">
+      <div className="wrap">
+        <div className="content-section">
         <h2>What is Coast FIRE?</h2>
         <p>
           Coast FIRE is the point at which your current retirement savings, left completely
@@ -117,10 +133,139 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
           Publishing a personal finance post? You can{" "}
           <Link href="/embed">embed this calculator</Link> on your own site.
         </p>
+
+        <h2 id="social-security-pensions-couples">Social Security, pensions, and couples</h2>
+        <p>
+          This Coast FIRE calculator does not include Social Security, a pension, or a partner&apos;s
+          savings as inputs. It estimates how invested savings can grow toward a retirement number.
+          The <Link href="/about#methodology">About page</Link> states that limit: the calculators
+          don&apos;t model taxes, fees, Social Security, pensions, or changing returns.
+        </p>
+        <p>
+          The notes below are general information, not financial, tax, or benefits advice. Eligibility
+          rules and payment amounts change. Use official estimates for your own record, and treat any
+          adjustment you make in the spending field as a planning shortcut rather than a benefit
+          quote.
+        </p>
+
+        <h3>How Social Security can fit a Coast FIRE plan</h3>
+        <p>
+          In the United States, Social Security retirement benefits are based on your work earnings.
+          The Social Security Administration says you can typically start retirement benefits at 62,
+          and that the monthly amount is higher the longer you wait, up to age 70. Full retirement
+          age is between 66 and 67, depending on birth year. You can review those rules and get an
+          estimate from{" "}
+          <a href="https://www.ssa.gov/retirement/plan-for-retirement">SSA&apos;s retirement planning pages</a>{" "}
+          and{" "}
+          <a href="https://www.ssa.gov/benefits/retirement/">SSA retirement benefits</a>.
+        </p>
+        <p>
+          Because this calculator leaves Social Security out, the coast number it shows is the
+          savings needed if the portfolio had to cover the full spending amount you entered. If you
+          expect a benefit later, one common outside-the-calculator approach is to lower desired
+          annual spending by the yearly amount you reasonably expect Social Security to cover after
+          payments start. Recalculate with that lower spending figure if you want to see how the
+          coast number changes.
+        </p>
+        <p>
+          That shortcut has limits. Coast FIRE often means leaving work well before 62. If you
+          retire at 50 and benefits start at 67, the portfolio may need to cover full spending for
+          those gap years. Social Security estimates are also often shown in today&apos;s dollars,
+          while this calculator uses the return you enter and does not automatically adjust for
+          inflation. Benefits can be taxable, and Medicare premiums can reduce the net amount you
+          receive. None of those details are modeled here.
+        </p>
+
+        <h3>How a pension can fit a Coast FIRE plan</h3>
+        <p>
+          A pension is also outside the calculator. If a plan will pay you a monthly amount starting
+          at a stated age, that income can reduce the spending your investments need to support
+          after payments begin. As with Social Security, you can estimate the pension from your plan
+          documents and lower the spending input for a rough comparison. Check when payments start,
+          whether they increase with inflation, and what a survivor or joint-and-survivor option
+          would pay. A pension that starts at 65 does not cover spending if you coast or retire
+          earlier.
+        </p>
+        <p>
+          Some jobs that did not pay into Social Security used to reduce Social Security benefits
+          through rules such as the Windfall Elimination Provision. SSA now states that it no longer
+          reduces benefits because of pensions from jobs that didn&apos;t pay into Social Security.
+          Confirm current rules with SSA and your plan administrator rather than assuming an older
+          explanation still applies.
+        </p>
+
+        <h3>Couples and a partner&apos;s savings</h3>
+        <p>
+          The calculator uses one current age, one retirement age, one savings balance, one
+          contribution, and one spending target. It does not add a second person&apos;s accounts,
+          Social Security record, or pension. A couple can still use it in two general ways:
+        </p>
+        <ul>
+          <li>
+            <strong>Household plan:</strong> enter combined invested savings, combined monthly
+            contributions, and combined retirement spending. Pick one current age and one target
+            retirement age that represent the household. This is a simplification if partners are
+            different ages or plan to retire in different years.
+          </li>
+          <li>
+            <strong>Separate plans:</strong> run the calculator once for each partner, using that
+            person&apos;s savings, contributions, and share of spending. Then compare the two coast
+            numbers. This still does not model shared expenses automatically.
+          </li>
+        </ul>
+        <p>
+          SSA notes that you might qualify for family or survivor benefits based on a family
+          member&apos;s work. Those benefits are not inputs here. If one partner has a pension,
+          include that only in the outside estimate of spending the portfolio must cover, and only
+          after checking survivor options.
+        </p>
+
+        <h3 id="canada-uk">Canada and the United Kingdom</h3>
+        <p>
+          People also search for Coast FIRE in Canada and the UK. The same compounding math can be
+          used as a savings estimate if every figure is in one currency, but this site does not
+          model country-specific retirement systems. Inputs and results use a dollar sign, and the
+          default 4% withdrawal rate comes from research on historical U.S. market returns.
+        </p>
+        <p>
+          In Canada, the Government of Canada describes retirement income as usually coming from
+          Old Age Security, the Canada Pension Plan or Québec Pension Plan, earnings, workplace
+          pensions, and personal savings such as RRSPs and TFSAs. OAS eligibility is based mainly
+          on years lived in Canada after age 18. CPP or QPP is based mainly on contributions while
+          working. Public pensions are taxable, generally rise with inflation, and are not intended
+          to cover all retirement spending. See{" "}
+          <a href="https://www.canada.ca/en/services/retirement/learn/main-sources-retirement-income.html">
+            Canada.ca: main sources of retirement income
+          </a>
+          ,{" "}
+          <a href="https://www.canada.ca/en/services/benefits/publicpensions/cpp.html">
+            the CPP retirement pension
+          </a>
+          , and{" "}
+          <a href="https://www.canada.ca/en/services/benefits/publicpensions/old-age-security.html">
+            Old Age Security
+          </a>
+          . This calculator does not include CPP, QPP, OAS, RRSP, or TFSA rules.
+        </p>
+        <p>
+          In the UK, GOV.UK describes retirement income as potentially including the State Pension,
+          workplace pensions, and personal or stakeholder pensions. The State Pension depends on
+          your National Insurance record and starts at State Pension age, which is separate from
+          the age you can take a workplace or personal pension. Many people also save in ISAs. See{" "}
+          <a href="https://www.gov.uk/plan-retirement-income/your-pension-options">
+            GOV.UK pension options
+          </a>
+          ,{" "}
+          <a href="https://www.gov.uk/new-state-pension">the new State Pension</a>,{" "}
+          <a href="https://www.gov.uk/workplace-pensions">workplace pensions</a>, and{" "}
+          <a href="https://www.gov.uk/individual-savings-accounts">ISAs</a>. This calculator does
+          not include State Pension, National Insurance, workplace pension, or ISA rules.
+        </p>
       </div>
 
       <LastUpdated />
       <Faq items={faqItems} />
+      </div>
     </>
   );
 }

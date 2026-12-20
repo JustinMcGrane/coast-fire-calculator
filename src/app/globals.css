@@ -653,6 +653,7 @@ body:has(.embed-theme-light) {
   color: var(--text-muted);
   font-size: 15px;
   line-height: 1.7;
+  margin: 0 0 14px;
 }
 .content-section strong {
   color: var(--text);

@@ -108,13 +108,25 @@ export default function AboutPage() {
             historical U.S. market returns:
             <ul>
               <li>
-                William P. Bengen, &quot;Determining Withdrawal Rates Using Historical Data,&quot;{" "}
-                <em>Journal of Financial Planning</em>, October 1994.
+                <a href="https://www.financialplanningassociation.org/learning/publications/journal/OCT94-determining-withdrawal-rates-using-historical-data">
+                  William P. Bengen, &quot;Determining Withdrawal Rates Using Historical Data,&quot;{" "}
+                  <em>Journal of Financial Planning</em>, October 1994
+                </a>
+                . That Financial Planning Association page is the original journal record; FPA
+                currently requires sign-in to read the full article. A free publisher reprint of
+                the same October 1994 article is in{" "}
+                <a href="https://www.financialplanningassociation.org/sites/default/files/2021-04/MAR04%20Determining%20Withdrawal%20Rates%20Using%20Historical%20Data.pdf">
+                  FPA&apos;s March 2004 Journal PDF
+                </a>
+                .
               </li>
               <li>
-                Philip L. Cooley, Carl M. Hubbard, and Daniel T. Walz, &quot;Retirement Savings:
-                Choosing a Withdrawal Rate That Is Sustainable,&quot; <em>AAII Journal</em>,
-                February 1998 (often called the Trinity Study).
+                <a href="https://www.aaii.com/journal/199802/feature.pdf">
+                  Philip L. Cooley, Carl M. Hubbard, and Daniel T. Walz, &quot;Retirement Savings:
+                  Choosing a Withdrawal Rate That Is Sustainable,&quot; <em>AAII Journal</em>,
+                  February 1998
+                </a>{" "}
+                (often called the Trinity Study).
               </li>
             </ul>
           </li>
@@ -124,6 +136,24 @@ export default function AboutPage() {
             possible outcomes instead of a single path.
           </li>
         </ul>
+
+        <h2 id="other-income">Social Security, pensions, and couples</h2>
+        <p>
+          The calculators do not take Social Security, a pension, or a partner&apos;s savings as
+          inputs. Those sources can still matter in a Coast FIRE plan, because they may cover part
+          of retirement spending after they start. The homepage explains, as general information
+          and not financial advice, how someone might account for them outside the calculator by
+          adjusting the spending figure. See{" "}
+          <Link href="/#social-security-pensions-couples">
+            Social Security, pensions, and couples
+          </Link>
+          .
+        </p>
+        <p>
+          The same homepage section notes that the calculator does not model Canadian or UK
+          retirement systems, including CPP, OAS, the UK State Pension, or related savings
+          accounts. See <Link href="/#canada-uk">Canada and the United Kingdom</Link>.
+        </p>
         <p>Last updated: {LAST_UPDATED_DISPLAY}</p>
       </div>
     </div>
