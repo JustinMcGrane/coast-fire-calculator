@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { CANONICAL_ORIGIN } from "@/lib/seoMath";
 
-export const LAST_UPDATED_DISPLAY = "December 19, 2026";
-export const LAST_UPDATED_ISO = "2026-12-19";
+export const LAST_UPDATED_DISPLAY = "December 20, 2026";
+export const LAST_UPDATED_ISO = "2026-12-20";
 
 export function pageMetadata({
   title,

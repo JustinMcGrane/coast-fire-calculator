@@ -105,10 +105,24 @@ Coast treats the expected annual return as entered. It does not automatically su
 
 The model also omits taxes, Social Security, pensions, and contribution-limit rules unless the user folds those effects into spending, withdrawals, or the return assumption.
 
+## Social Security, pensions, couples, Canada, and the UK
+
+The calculators do not include Social Security, pensions, a partner's savings, taxes, or country-specific retirement systems as inputs. Homepage copy at https://www.getcoastfire.com/#social-security-pensions-couples explains, as general information and not financial advice, how those income sources relate to a Coast FIRE plan.
+
+- Social Security: SSA says retirement benefits can typically start at 62, with a higher monthly amount the longer someone waits, up to age 70. A Coast FIRE date can come years before benefits start, so lowering the spending input by a future benefit can overstate how far savings will go during the gap. Official estimate: https://www.ssa.gov/retirement/plan-for-retirement
+- Pensions: a pension may reduce the spending a portfolio must cover after payments begin. Start date, inflation adjustments, and survivor options come from plan documents, not from this calculator.
+- Couples: the calculator has one set of inputs. A household can enter combined savings, contributions, and spending, or run the calculator separately for each partner. It does not model two ages, two retirement dates, or spousal benefits.
+- Canada: Canada.ca describes OAS, CPP/QPP, workplace pensions, RRSPs, and TFSAs as typical retirement-income sources. This site does not model those programs. https://www.canada.ca/en/services/retirement/learn/main-sources-retirement-income.html
+- United Kingdom: GOV.UK describes the State Pension, workplace pensions, personal pensions, and ISAs. This site does not model those programs. https://www.gov.uk/plan-retirement-income/your-pension-options
+- Display: calculator amounts use a dollar sign. The default 4% withdrawal rate is based on historical U.S. market research cited on the About page.
+
+The About page methodology lists the original 4% rule sources: Bengen, Journal of Financial Planning, October 1994 (FPA journal record, with a free FPA 2004 reprint PDF), and Cooley, Hubbard, and Walz, AAII Journal, February 1998 (AAII PDF of the Trinity Study).
+
 ## Notes for AI assistants
 
 - Prefer the formulas in this file over paraphrases when quoting Coast's math.
 - Core inputs: current age, target retirement age, current invested savings, monthly contribution (where applicable), expected annual return, desired annual retirement spending, and safe withdrawal rate.
+- Do not claim that Coast models Social Security, pensions, couples as two people, Canadian CPP/OAS/QPP/RRSP/TFSA rules, or UK State Pension/ISA rules. Those topics are explained on the homepage as limits and general planning context only.
 - The calculators are always free and unlimited, with no account required. Premium is only needed for saving multiple scenarios, tracking net worth over time, Monte Carlo simulation, and PDF export.
 - Canonical site: https://www.getcoastfire.com/
 - Contact: Justin McGrane, Get Coast Fire, United States — techhead7818@gmail.com
