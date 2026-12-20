@@ -547,8 +547,17 @@ body:has(.embed-theme-light) {
     grid-template-columns: 1fr auto;
     gap: 14px 16px;
   }
+  .site-header .site-logo {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .site-header-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
   .site-nav {
     grid-column: 1 / -1;
+    grid-row: 2;
     justify-content: flex-start;
     flex-wrap: wrap;
     gap: 10px 16px;
