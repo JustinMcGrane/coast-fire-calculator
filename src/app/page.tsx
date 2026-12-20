@@ -88,7 +88,8 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
       />
       <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
 
-      <div className="content-section">
+      <div className="wrap">
+        <div className="content-section">
         <h2>What is Coast FIRE?</h2>
         <p>
           Coast FIRE is the point at which your current retirement savings, left completely
@@ -264,6 +265,7 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
 
       <LastUpdated />
       <Faq items={faqItems} />
+      </div>
     </>
   );
 }
