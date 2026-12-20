@@ -11,13 +11,13 @@ import { pageMetadata } from "@/lib/seo";
 import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
-  title: "Coast FIRE Calculator for Retirement — Near-Retirement",
+  title: "Coast FIRE Near Retirement: Shorter-Timeline Calculator",
   description:
-    "Free coast fire calculator for near-retirement — no signup needed. See if your savings can already coast to retirement, or how much more you need.",
+    "See whether your savings can already coast to retirement if you plan to retire in the next 10 to 15 years. Free calculator, no signup needed.",
   path: "/coast-fire-calculator-retirement",
-  ogTitle: "Coast FIRE Calculator for Retirement — Near-Retirement | Coast",
+  ogTitle: "Coast FIRE Near Retirement: Shorter-Timeline Calculator | Coast",
   ogDescription:
-    "Free, no signup needed — see whether your current savings can coast to retirement.",
+    "See whether your savings can already coast to retirement if you plan to retire in the next 10 to 15 years. Free calculator, no signup needed.",
 });
 
 const nearRetirementDefaults: CoastInputs = {

@@ -7,8 +7,8 @@ Coast FIRE (Financial Independence, Retire Early) is the point at which current 
 ## Calculators
 
 - [Coast FIRE Calculator](https://www.getcoastfire.com/): main calculator — amount needed invested today to coast to retirement.
-- [Coast Fire Number Calculator](https://www.getcoastfire.com/coast-fire-number): calculate a coast fire number, with the formula and a worked example.
-- [Coast FIRE Calculator for Retirement](https://www.getcoastfire.com/coast-fire-calculator-retirement): the same Coast FIRE math for people within a decade or two of retiring.
+- [How to Calculate Your Coast FIRE Number](https://www.getcoastfire.com/coast-fire-number): calculate a coast fire number, with the formula and a worked example.
+- [Coast FIRE Near Retirement](https://www.getcoastfire.com/coast-fire-calculator-retirement): the same Coast FIRE math for people within a decade or two of retiring.
 - [FIRE Calculator](https://www.getcoastfire.com/fire-calculator): age at which full financial independence is reached at the current contribution rate.
 - [Barista FIRE Calculator](https://www.getcoastfire.com/barista-fire-calculator): part-time income plus a partial withdrawal from savings, bridging to full retirement.
 - [How Long Will My Money Last?](https://www.getcoastfire.com/how-long-will-my-money-last): retirement drawdown calculator — how long savings last given a withdrawal amount and expected return.

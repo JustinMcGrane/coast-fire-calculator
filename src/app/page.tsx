@@ -9,13 +9,13 @@ import { pageMetadata } from "@/lib/seo";
 import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
-  title: "Coast FIRE Calculator: Free Coast Number & Coast Age",
+  title: "Coast FIRE Calculator",
   description:
-    "Free coast fire calculator — no signup needed. Instantly see your coast number, coast age, and a chart comparing full contributions vs. coasting.",
+    "Free Coast FIRE calculator with no signup. Find your Coast FIRE number, the age you can stop contributing, and compare coasting with continued saving.",
   path: "/",
-  ogTitle: "Coast FIRE Calculator: Free Coast Number & Coast Age | Coast",
+  ogTitle: "Coast FIRE Calculator",
   ogDescription:
-    "Free, no signup needed — find the exact amount you need invested today to coast to retirement.",
+    "Free Coast FIRE calculator with no signup. Find your Coast FIRE number, the age you can stop contributing, and compare coasting with continued saving.",
 });
 
 const faqItems = [
