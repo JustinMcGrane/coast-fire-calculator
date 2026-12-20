@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import CoastCalculator from "@/components/CoastCalculator";
 import Faq from "@/components/Faq";
 import CalculatorSchema from "@/components/CalculatorSchema";
+import Byline from "@/components/Byline";
 import LastUpdated from "@/components/LastUpdated";
 import { createClient } from "@/lib/supabase/server";
 import { pageMetadata } from "@/lib/seo";
@@ -119,6 +120,7 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
         </p>
       </div>
 
+      <Byline />
       <LastUpdated />
       <Faq items={faqItems} />
     </>

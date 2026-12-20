@@ -719,6 +719,30 @@ body:has(.embed-theme-light) {
   font-size: 12px;
   letter-spacing: 0.02em;
 }
+.byline {
+  max-width: 720px;
+  margin: 28px auto 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+.byline a {
+  color: var(--gold-soft);
+  text-decoration: none;
+}
+.byline a:hover {
+  text-decoration: underline;
+}
+.byline + .last-updated {
+  margin-top: 8px;
+}
+@media (max-width: 768px) {
+  .byline,
+  .byline + .last-updated {
+    padding-left: 24px;
+    padding-right: 24px;
+    box-sizing: border-box;
+  }
+}
 .last-updated {
   max-width: 720px;
   margin: 28px auto 0;
