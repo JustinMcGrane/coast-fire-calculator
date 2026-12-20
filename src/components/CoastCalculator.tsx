@@ -33,10 +33,12 @@ export default function CoastCalculator({
   initialInputs = DEFAULT_INPUTS,
   isSignedIn = false,
   embed = false,
+  showSaveExplainer = false,
 }: {
   initialInputs?: CoastInputs;
   isSignedIn?: boolean;
   embed?: boolean;
+  showSaveExplainer?: boolean;
 }) {
   const [vals, setVals] = useState<CoastInputs>(initialInputs);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -183,6 +185,7 @@ export default function CoastCalculator({
               saveState={saveState}
               saveError={saveError}
               onSave={handleSave}
+              saveExplainer={showSaveExplainer ? "coast" : undefined}
             />
           )}
         </div>
