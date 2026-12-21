@@ -11,13 +11,13 @@ import { pageMetadata } from "@/lib/seo";
 import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
-  title: "Coast FIRE Near Retirement: Shorter-Timeline Calculator",
+  title: "Coast FIRE Retirement Calculator (10-15 Years)",
   description:
-    "See whether your savings can already coast to retirement if you plan to retire in the next 10 to 15 years. Free calculator, no signup needed.",
+    "Are your savings enough to coast if you retire in 10 to 15 years? Free Coast FIRE retirement calculator with a growth chart, no signup.",
   path: "/coast-fire-calculator-retirement",
-  ogTitle: "Coast FIRE Near Retirement: Shorter-Timeline Calculator | Coast",
+  ogTitle: "Coast FIRE Retirement Calculator (10-15 Years) | Coast",
   ogDescription:
-    "See whether your savings can already coast to retirement if you plan to retire in the next 10 to 15 years. Free calculator, no signup needed.",
+    "Are your savings enough to coast if you retire in 10 to 15 years? Free Coast FIRE retirement calculator with a growth chart, no signup.",
 });
 
 const nearRetirementDefaults: CoastInputs = {
@@ -67,12 +67,12 @@ export default async function CoastFireRetirementPage({
     <>
       <CalculatorSchema
         idPath="/coast-fire-calculator-retirement"
-        name="Coast FIRE Calculator for Retirement"
+        name="Coast FIRE Retirement Calculator"
         urlPath="/coast-fire-calculator-retirement"
-        description="Free Coast FIRE calculator for people within 10-15 years of retirement. See if your savings can already coast."
+        description="Free Coast FIRE retirement calculator for people within 10-15 years of retirement. See if your savings can already coast."
       />
       <Hero
-        eyebrow="Coast FIRE Calculator — Retirement Edition"
+        eyebrow="Coast FIRE Retirement Calculator"
         title="Coast fire, even"
         emphasis="close to retirement"
         subhead="If retirement is 10-15 years out rather than 30, the math still works the same way — just with less runway. See whether your current savings can already coast the rest of the way."
@@ -85,10 +85,12 @@ export default async function CoastFireRetirementPage({
       <div className="content-section">
         <h2>Coast FIRE with a shorter runway</h2>
         <p>
-          The fire coast calculator math doesn&apos;t change based on how close you are to
+          The Coast FIRE math doesn&apos;t change based on how close you are to
           retirement — but the result often looks different. With fewer years left for compounding,
           your coast number sits closer to your retirement number, and many people in their 50s and
-          60s discover they&apos;ve already crossed it without realizing.
+          60s discover they&apos;ve already crossed it without realizing. For the formula behind the
+          result, see how to calculate your{" "}
+          <Link href="/coast-fire-number">Coast FIRE number</Link>.
         </p>
         <h3>What to adjust if retirement is near</h3>
         <p>
@@ -127,7 +129,8 @@ export default async function CoastFireRetirementPage({
         <p>
           At 6%, a 52-year-old needs $879,073 invested today to coast to 65. A 60-year-old needs
           $1,401,109 for the same target, because there are only 5 years of growth left instead of
-          13.
+          13. For younger ages and other spending targets, see the{" "}
+          <Link href="/coast-fire-number-by-age">Coast FIRE number by age</Link> chart.
         </p>
 
         <h2>Coast numbers by spending target</h2>
@@ -255,7 +258,8 @@ export default async function CoastFireRetirementPage({
           <Link href="/fire-calculator">FIRE calculator</Link> if you want the age you reach full
           financial independence, the{" "}
           <Link href="/barista-fire-calculator">Barista FIRE calculator</Link> for a part-time
-          bridge, or <Link href="/how-long-will-my-money-last">how long your money will last</Link>{" "}
+          bridge, or see{" "}
+          <Link href="/how-long-will-my-money-last">how long your retirement savings will last</Link>{" "}
           once you&apos;re drawing down.
         </p>
 
