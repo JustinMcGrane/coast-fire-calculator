@@ -36,11 +36,11 @@ export default function AboutPage() {
         <h2>What you can calculate</h2>
         <ul>
           <li>
-            <Link href="/">Coast FIRE calculator</Link>: the amount you need invested today to
+            <Link href="/">Free Coast FIRE calculator</Link>: the amount you need invested today to
             coast to retirement.
           </li>
           <li>
-            <Link href="/coast-fire-calculator-retirement">Coast FIRE calculator for retirement</Link>
+            <Link href="/coast-fire-calculator-retirement">Coast FIRE retirement calculator</Link>
             : the same calculation when retirement is 10-15 years away.
           </li>
           <li>

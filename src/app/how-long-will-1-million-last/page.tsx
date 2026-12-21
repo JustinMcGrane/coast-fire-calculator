@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Hero from "@/components/Hero";
 import LongevityCalculator from "@/components/LongevityCalculator";
 import LongevityAmountGuide from "@/components/LongevityAmountGuide";
@@ -19,7 +20,7 @@ const AMOUNT = 1000000;
 const PAGE_PATH = "/how-long-will-1-million-last";
 const PAGE_TITLE = "How Long Will $1 Million Last in Retirement?";
 const PAGE_DESCRIPTION =
-  "See how long $1 million lasts in retirement by withdrawal rate, monthly spending, and return. Prefilled calculator plus a healthcare-before-Medicare example.";
+  "$1 million at a 4% withdrawal is $40,000 a year. See how long it lasts by spending and return, including healthcare costs before Medicare.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -104,7 +105,7 @@ export default async function HowLongWill1MillionLastPage({
         title="How long will"
         emphasis="$1 million last?"
         suffix=""
-        subhead="A $1,000,000 retirement portfolio, prefilled at a 4% withdrawal. Test spending, returns, and the cost of retiring before Medicare."
+        subhead="Prefilled with $1,000,000 and a 4% ($40,000 a year) withdrawal. Test spending and returns, and see what paying for health coverage before Medicare does to the runway."
       />
       <LongevityCalculator
         initialInputs={parseLongevityShareParams(searchParams, prefilled)}
@@ -132,6 +133,10 @@ export default async function HowLongWill1MillionLastPage({
               {fmtUSD(40000)}/year. After Medicare starts, you can lower the withdrawal in the
               calculator to match the new budget. Premiums vary widely; treat {fmtUSD(12000)} as a
               placeholder, not a quote.
+            </p>
+            <p>
+              For comparison with a much smaller portfolio that mostly supplements Social Security,
+              see <Link href="/how-long-will-300k-last">how long $300k lasts in retirement</Link>.
             </p>
           </>
         }

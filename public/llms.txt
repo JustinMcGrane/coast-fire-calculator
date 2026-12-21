@@ -8,13 +8,14 @@ Coast FIRE (Financial Independence, Retire Early) is the point at which current 
 
 - [Coast FIRE Calculator](https://www.getcoastfire.com/): main calculator — amount needed invested today to coast to retirement.
 - [How to Calculate Your Coast FIRE Number](https://www.getcoastfire.com/coast-fire-number): calculate a coast fire number, with the formula and a worked example.
-- [Coast FIRE Near Retirement](https://www.getcoastfire.com/coast-fire-calculator-retirement): the same Coast FIRE math for people within a decade or two of retiring.
+- [Coast FIRE Retirement Calculator](https://www.getcoastfire.com/coast-fire-calculator-retirement): the same Coast FIRE math for people within a decade or two of retiring.
 - [FIRE Calculator](https://www.getcoastfire.com/fire-calculator): age at which full financial independence is reached at the current contribution rate.
 - [Barista FIRE Calculator](https://www.getcoastfire.com/barista-fire-calculator): part-time income plus a partial withdrawal from savings, bridging to full retirement.
 - [How Long Will My Money Last?](https://www.getcoastfire.com/how-long-will-my-money-last): retirement drawdown calculator — how long savings last given a withdrawal amount and expected return.
 
 ## Guides and lookup pages
 
+- [What Is Coast FIRE?](https://www.getcoastfire.com/what-is-coast-fire): plain-English explanation of Coast FIRE (Coast FI), the formula, a worked two-saver example, and how it compares with Barista, Lean, Fat, and full FIRE.
 - [Coast FIRE Number by Age](https://www.getcoastfire.com/coast-fire-number-by-age): coast numbers at ages 25 through 55 across common spending targets, using the same `coastNumberToday` formula as the calculator.
 - [Coast FIRE vs Barista FIRE](https://www.getcoastfire.com/coast-fire-vs-barista-fire): side-by-side comparison of zero-withdrawal coasting versus a part-time bridge with a gap withdrawal.
 - [How Long Will $300k Last](https://www.getcoastfire.com/how-long-will-300k-last): prefilled longevity scenario for a $300,000 portfolio.

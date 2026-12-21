@@ -19,7 +19,7 @@ const AMOUNT = 300000;
 const PAGE_PATH = "/how-long-will-300k-last";
 const PAGE_TITLE = "How Long Will $300k Last in Retirement?";
 const PAGE_DESCRIPTION =
-  "See how long $300,000 lasts in retirement by withdrawal rate, monthly spending, and return. Prefilled calculator plus month-by-month projections.";
+  "How long will $300k last in retirement? See the years by monthly spending and withdrawal rate, with a prefilled calculator and balance chart.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,

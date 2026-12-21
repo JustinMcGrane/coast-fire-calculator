@@ -247,7 +247,8 @@ export default function CoastFireVsBaristaFirePage() {
           <strong>Coast FIRE fits</strong> if your current work can cover every living expense, you
           are at or near the coast number for your age, and you do not need the portfolio to pay
           bills yet. You can change careers or cut hours only as far as earned income still covers
-          spending.
+          spending. To check whether your own balance is past the coast number, run the{" "}
+          <Link href="/">Coast FIRE calculator</Link>.
         </p>
         <p>
           <strong>Barista FIRE fits</strong> if you want lower-stress work now, part-time pay covers
