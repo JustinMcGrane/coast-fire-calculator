@@ -37,6 +37,12 @@ export const DEFAULT_INPUTS: CoastInputs = {
   swr: 4,
 };
 
+// Hard cap on simulated months (100 years). Every calculator field range keeps
+// retireAge - currentAge at or under 74 years (888 months), so this never changes a
+// result for in-range inputs; it only stops a near-endless loop if an out-of-range
+// age (e.g. a half-typed 99999999) reaches the projection functions.
+export const MAX_PROJECTION_MONTHS = 1200;
+
 export function project(vals: CoastInputs): CoastResult {
   const {
     currentAge,
@@ -48,7 +54,7 @@ export function project(vals: CoastInputs): CoastResult {
     swr,
   } = vals;
   const yearsToRetire = Math.max(retireAge - currentAge, 0);
-  const totalMonths = Math.round(yearsToRetire * 12);
+  const totalMonths = Math.min(Math.round(yearsToRetire * 12), MAX_PROJECTION_MONTHS);
   const retirementNumber = swr > 0 ? desiredSpending / (swr / 100) : 0;
   const monthlyRate = Math.pow(1 + annualReturn / 100, 1 / 12) - 1;
 
@@ -275,7 +281,7 @@ export function projectBarista(vals: BaristaInputs): BaristaResult {
     vals;
   const retirementNumber = swr > 0 ? desiredSpending / (swr / 100) : 0;
   const yearsToRetire = Math.max(retireAge - currentAge, 0);
-  const totalMonths = Math.round(yearsToRetire * 12);
+  const totalMonths = Math.min(Math.round(yearsToRetire * 12), MAX_PROJECTION_MONTHS);
   const monthlyRate = Math.pow(1 + annualReturn / 100, 1 / 12) - 1;
   const monthlyWithdrawal = annualWithdrawal / 12;
 
