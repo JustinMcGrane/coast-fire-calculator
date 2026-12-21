@@ -26,7 +26,7 @@ async function upsertFromSubscription(
   subscription: Stripe.Subscription
 ) {
   const price = subscription.items.data[0]?.price;
-  await admin.from("subscription_status").upsert({
+  const { error } = await admin.from("subscription_status").upsert({
     user_id: userId,
     status: mapStripeStatus(subscription.status),
     stripe_customer_id:
@@ -36,6 +36,8 @@ async function upsertFromSubscription(
     current_period_end: new Date(subscription.current_period_end * 1000).toISOString(),
     updated_at: new Date().toISOString(),
   });
+  // Throw so the POST handler returns 500 and Stripe retries the event.
+  if (error) throw new Error(`subscription_status upsert failed: ${error.message}`);
 }
 
 export async function POST(request: Request) {
@@ -55,47 +57,55 @@ export async function POST(request: Request) {
 
   const admin = createAdminClient();
 
-  switch (event.type) {
-    case "checkout.session.completed": {
-      const session = event.data.object as Stripe.Checkout.Session;
-      const userId = session.client_reference_id || session.metadata?.supabase_user_id;
-      if (userId && session.subscription) {
-        const subscription = await stripe.subscriptions.retrieve(session.subscription as string);
-        await upsertFromSubscription(admin, userId, subscription);
+  try {
+    switch (event.type) {
+      case "checkout.session.completed": {
+        const session = event.data.object as Stripe.Checkout.Session;
+        const userId = session.client_reference_id || session.metadata?.supabase_user_id;
+        if (userId && session.subscription) {
+          const subscription = await stripe.subscriptions.retrieve(session.subscription as string);
+          await upsertFromSubscription(admin, userId, subscription);
+        }
+        break;
       }
-      break;
-    }
-    case "customer.subscription.updated":
-    case "customer.subscription.created": {
-      const subscription = event.data.object as Stripe.Subscription;
-      const userId = subscription.metadata?.supabase_user_id;
-      if (userId) {
-        await upsertFromSubscription(admin, userId, subscription);
-      } else {
-        // Fall back to looking up by stripe_customer_id for renewals that don't carry metadata.
+      case "customer.subscription.updated":
+      case "customer.subscription.created": {
+        const subscription = event.data.object as Stripe.Subscription;
+        const userId = subscription.metadata?.supabase_user_id;
+        if (userId) {
+          await upsertFromSubscription(admin, userId, subscription);
+        } else {
+          // Fall back to looking up by stripe_customer_id for renewals that don't carry metadata.
+          const customerId =
+            typeof subscription.customer === "string" ? subscription.customer : subscription.customer.id;
+          const { data, error: lookupError } = await admin
+            .from("subscription_status")
+            .select("user_id")
+            .eq("stripe_customer_id", customerId)
+            .maybeSingle();
+          if (lookupError) throw new Error(`subscription_status lookup failed: ${lookupError.message}`);
+          if (data?.user_id) await upsertFromSubscription(admin, data.user_id, subscription);
+        }
+        break;
+      }
+      case "customer.subscription.deleted": {
+        const subscription = event.data.object as Stripe.Subscription;
         const customerId =
           typeof subscription.customer === "string" ? subscription.customer : subscription.customer.id;
-        const { data } = await admin
+        const { error: cancelError } = await admin
           .from("subscription_status")
-          .select("user_id")
-          .eq("stripe_customer_id", customerId)
-          .maybeSingle();
-        if (data?.user_id) await upsertFromSubscription(admin, data.user_id, subscription);
+          .update({ status: "canceled", updated_at: new Date().toISOString() })
+          .eq("stripe_customer_id", customerId);
+        if (cancelError) throw new Error(`subscription_status cancel failed: ${cancelError.message}`);
+        break;
       }
-      break;
+      default:
+        break;
     }
-    case "customer.subscription.deleted": {
-      const subscription = event.data.object as Stripe.Subscription;
-      const customerId =
-        typeof subscription.customer === "string" ? subscription.customer : subscription.customer.id;
-      await admin
-        .from("subscription_status")
-        .update({ status: "canceled", updated_at: new Date().toISOString() })
-        .eq("stripe_customer_id", customerId);
-      break;
-    }
-    default:
-      break;
+  } catch (err) {
+    // Log the real cause server-side; a 500 makes Stripe retry the event later.
+    console.error(`Stripe webhook ${event.type} (${event.id}) failed`, err);
+    return NextResponse.json({ error: "Webhook handler failed" }, { status: 500 });
   }
 
   return NextResponse.json({ received: true });
