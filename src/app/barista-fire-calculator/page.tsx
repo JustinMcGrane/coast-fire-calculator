@@ -10,11 +10,11 @@ import { createClient } from "@/lib/supabase/server";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
-  title: "Barista FIRE Calculator — Bridge to Full Retirement",
+  title: "Barista FIRE Calculator: Part-Time Bridge to FIRE",
   description:
     "Free Barista FIRE calculator, no signup. See if part-time income plus a small withdrawal from savings still gets you to your full retirement number.",
   path: "/barista-fire-calculator",
-  ogTitle: "Barista FIRE Calculator — Bridge to Full Retirement | Coast",
+  ogTitle: "Barista FIRE Calculator: Part-Time Bridge to FIRE | Coast",
   ogDescription:
     "Free, no signup needed — see if part-time income plus savings still gets you to full retirement.",
 });
