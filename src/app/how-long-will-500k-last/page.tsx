@@ -20,7 +20,7 @@ const AMOUNT = 500000;
 const PAGE_PATH = "/how-long-will-500k-last";
 const PAGE_TITLE = "How Long Will $500k Last in Retirement?";
 const PAGE_DESCRIPTION =
-  "See how long $500,000 lasts in retirement by withdrawal rate, monthly spending, and return. Prefilled calculator plus a part-time income bridge example.";
+  "Can $500k last through retirement? See years by withdrawal rate and monthly spending, and how part-time income stretches it, with a prefilled calculator.";
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -105,7 +105,7 @@ export default async function HowLongWill500kLastPage({
         title="How long will"
         emphasis="$500k last?"
         suffix=""
-        subhead="A $500,000 retirement portfolio, prefilled at a 4% withdrawal. Test monthly spending, returns, and a part-time income bridge."
+        subhead="Prefilled with $500,000 and a 4% ($20,000 a year) withdrawal. Test monthly spending and returns, and see how part-time income can stretch the runway."
       />
       <LongevityCalculator
         initialInputs={parseLongevityShareParams(searchParams, prefilled)}
@@ -128,7 +128,10 @@ export default async function HowLongWill500kLastPage({
               {fmtUSD(25000)} withdrawn from savings. Starting at 65 with a 5% return,{" "}
               {fmtUSD(AMOUNT)} lasts <strong>{formatYearsPhrase(bridgeSpend)}</strong> on that{" "}
               {fmtUSD(25000)} withdrawal. Funding the full {fmtUSD(40000)} from the portfolio lasts{" "}
-              <strong>{formatYearsPhrase(fullSpend)}</strong>. If you are still years from
+              <strong>{formatYearsPhrase(fullSpend)}</strong>. For a smaller portfolio used mainly
+              as a supplement to Social Security, see{" "}
+              <Link href="/how-long-will-300k-last">how long $300k lasts in retirement</Link>. If
+              you are still years from
               retirement and weighing Coast FIRE against a barista-style downshift, see{" "}
               <Link href="/coast-fire-vs-barista-fire">Coast FIRE vs Barista FIRE</Link>.
             </p>
