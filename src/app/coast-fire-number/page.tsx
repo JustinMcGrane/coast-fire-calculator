@@ -11,11 +11,11 @@ import { pageMetadata } from "@/lib/seo";
 import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
-  title: "How to Calculate Your Coast FIRE Number: Formula",
+  title: "Coast FIRE Number Calculator: Formula & Example",
   description:
-    "How to calculate your Coast FIRE number step by step: the formula, a worked example ($197,051 today for $60,000/year at 60), and a free calculator.",
+    "Calculate your Coast FIRE (Coast FI) number: the formula, a worked example ($197,051 today for $60,000/year at 60), and a free calculator.",
   path: "/coast-fire-number",
-  ogTitle: "How to Calculate Your Coast FIRE Number: Formula | Coast",
+  ogTitle: "Coast FIRE Number Calculator: Formula & Example | Coast",
 });
 
 const faqItems = [
@@ -163,11 +163,20 @@ export default async function CoastFireNumberPage({ searchParams }: { searchPara
           coast fire number at least once a year, or any time your savings, income, or retirement
           timeline changes meaningfully.
         </p>
-        <h3>Coast FIRE number by age</h3>
+        <h3>See the full by-age chart</h3>
         <p>
           The formula is the same at every age; the result changes because fewer years remain until
           retirement. For a chart of coast numbers at 25, 30, 35, 40, 45, 50, and 55, see{" "}
           <Link href="/coast-fire-number-by-age">Coast FIRE number by age</Link>.
+        </p>
+        <h3>Related calculators</h3>
+        <p>
+          If retirement is only 10 to 15 years away, the{" "}
+          <Link href="/coast-fire-calculator-retirement">Coast FIRE retirement calculator</Link>{" "}
+          starts with near-retirement defaults. If you plan to cover part of your spending with
+          part-time work and a small withdrawal, use the{" "}
+          <Link href="/barista-fire-calculator">Barista FIRE calculator</Link>, or compare the two
+          paths in <Link href="/coast-fire-vs-barista-fire">Coast FIRE vs Barista FIRE</Link>.
         </p>
       </div>
 
