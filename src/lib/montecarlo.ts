@@ -1,4 +1,4 @@
-import { CoastInputs, SeriesPoint } from "./coastfire";
+import { CoastInputs, MAX_PROJECTION_MONTHS, SeriesPoint } from "./coastfire";
 
 export interface PercentileBandPoint {
   age: number;
@@ -56,7 +56,7 @@ export function runMonteCarlo(
 ): MonteCarloResult {
   const { currentAge, retireAge, currentSavings, monthlyContribution, annualReturn } = vals;
   const yearsToRetire = Math.max(retireAge - currentAge, 0);
-  const totalMonths = Math.round(yearsToRetire * 12);
+  const totalMonths = Math.min(Math.round(yearsToRetire * 12), MAX_PROJECTION_MONTHS);
 
   // yearly snapshots across all simulations
   const yearCount = Math.floor(totalMonths / 12) + 1;
