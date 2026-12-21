@@ -12,11 +12,11 @@ import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 export const metadata = pageMetadata({
   title: "Coast FIRE Calculator",
   description:
-    "Free Coast FIRE calculator with no signup. Find your Coast FIRE number, the age you can stop contributing, and compare coasting with continued saving.",
+    "Free Coast FIRE (Coast FI) calculator, no signup. Find your Coast FIRE number, the age you can stop saving, and see your path to retirement on a chart.",
   path: "/",
   ogTitle: "Coast FIRE Calculator",
   ogDescription:
-    "Free Coast FIRE calculator with no signup. Find your Coast FIRE number, the age you can stop contributing, and compare coasting with continued saving.",
+    "Free Coast FIRE (Coast FI) calculator, no signup. Find your Coast FIRE number, the age you can stop saving, and see your path to retirement on a chart.",
 });
 
 const faqItems = [
@@ -102,7 +102,9 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
           need by your target retirement age — with zero further contributions required. Once you
           reach it, you can stop saving for retirement entirely and simply cover your everyday living
           expenses, since your existing investments are already on track to finish the job. This
-          calculator finds that exact dollar amount for you instantly.
+          calculator finds that exact dollar amount for you instantly. For a longer explanation
+          with a worked example and how it compares with Barista and Lean FIRE, see{" "}
+          <Link href="/what-is-coast-fire">what Coast FIRE means</Link>.
         </p>
         <h3>How your coast number is calculated</h3>
         <p>
@@ -119,7 +121,9 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
           The chart above plots two paths: continuing your current monthly contributions all the way
           to retirement, and a &quot;coast plan&quot; where you contribute only until your coast point,
           then let compounding do the rest. Both should land at or above your retirement target — the
-          coast plan just gets you there with less required from your future self.
+          coast plan just gets you there with less required from your future self. To see how the
+          required amount changes with your age, see the{" "}
+          <Link href="/coast-fire-number-by-age">Coast FIRE chart by age</Link>.
         </p>
         <h3>Not coasting — want your full FIRE number instead?</h3>
         <p>

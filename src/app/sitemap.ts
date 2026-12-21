@@ -12,6 +12,7 @@ const CALCULATOR_PAGES = [
   { path: "/pricing", priority: 0.7 },
   { path: "/coast-fire-number-by-age", priority: 0.7 },
   { path: "/coast-fire-vs-barista-fire", priority: 0.7 },
+  { path: "/what-is-coast-fire", priority: 0.7 },
   { path: "/how-long-will-300k-last", priority: 0.7 },
   { path: "/how-long-will-500k-last", priority: 0.7 },
   { path: "/how-long-will-1-million-last", priority: 0.7 },
