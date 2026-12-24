@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { CoastInputs, DEFAULT_INPUTS, fmtUSD, project } from "@/lib/coastfire";
 import { drawChart } from "@/lib/chart";
 import { ScenarioRow } from "@/lib/types";
@@ -126,18 +126,26 @@ export default function CoastCalculator({
           <p className="section-sub">Adjust anything — results update as you go.</p>
 
           {FIELD_DEFS.map((field) => (
-            <CalculatorNumberField
-              key={field.key}
-              id={field.key}
-              label={field.label}
-              value={vals[field.key]}
-              prefix={field.prefix}
-              suffix={field.suffix}
-              min={field.min}
-              max={field.max}
-              step={field.step}
-              onValueChange={(value) => setVals((prev) => ({ ...prev, [field.key]: value }))}
-            />
+            <Fragment key={field.key}>
+              <CalculatorNumberField
+                id={field.key}
+                label={field.label}
+                value={vals[field.key]}
+                prefix={field.prefix}
+                suffix={field.suffix}
+                min={field.min}
+                max={field.max}
+                step={field.step}
+                onValueChange={(value) => setVals((prev) => ({ ...prev, [field.key]: value }))}
+              />
+              {field.key === "annualReturn" && (
+                <p className="section-sub">
+                  For today’s dollars, use a return after inflation and enter spending in today’s dollars.
+                  For example, 7% growth with 3% inflation gives about 3.9% real growth
+                  (1.07 ÷ 1.03 − 1). The calculator does not subtract inflation for you.
+                </p>
+              )}
+            </Fragment>
           ))}
         </div>
 

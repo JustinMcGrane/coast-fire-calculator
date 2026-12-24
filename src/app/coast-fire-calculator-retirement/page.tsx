@@ -72,10 +72,11 @@ export default async function CoastFireRetirementPage({
         description="Free Coast FIRE retirement calculator for people within 10-15 years of retirement. See if your savings can already coast."
       />
       <Hero
-        eyebrow="Coast FIRE Retirement Calculator"
-        title="Coast fire, even"
-        emphasis="close to retirement"
-        subhead="If retirement is 10-15 years out rather than 30, the math still works the same way — just with less runway. See whether your current savings can already coast the rest of the way."
+        eyebrow="Coast FIRE planning"
+        title="Can you coast with"
+        emphasis="10 to 15 years left?"
+        suffix=""
+        subhead="Test whether your current savings could reach your retirement goal without new contributions. Try retiring two years later to see how a shorter or longer timeline changes the amount you need today."
       />
       <CoastCalculator
         initialInputs={parseCoastShareParams(searchParams, nearRetirementDefaults)}
