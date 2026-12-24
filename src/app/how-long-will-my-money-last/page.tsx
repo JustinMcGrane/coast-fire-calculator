@@ -62,11 +62,11 @@ export default async function HowLongWillMyMoneyLastPage({
         description="Free retirement savings calculator. See how long your savings will last at your withdrawal amount and expected return."
       />
       <Hero
-        eyebrow="Retirement Savings Calculator"
+        eyebrow="Retirement withdrawals"
         title="How long will"
-        emphasis="your money last?"
+        emphasis="my money last?"
         suffix=""
-        subhead="See exactly how long your retirement savings will last, given your withdrawal amount and expected return — with a chart showing your balance over time."
+        subhead="Enter your savings, annual withdrawals and expected return to estimate how many years your money could last. Compare smaller withdrawals to see how they change your timeline."
       />
       <LongevityCalculator
         initialInputs={parseLongevityShareParams(searchParams)}
@@ -75,11 +75,18 @@ export default async function HowLongWillMyMoneyLastPage({
       />
 
       <div className="content-section">
-        <h2>How this calculator works</h2>
+        <h2>How many years will my savings cover?</h2>
+        <p>
+          For a quick estimate with no investment growth, divide your balance by annual
+          withdrawals. For example, $500,000 divided by $25,000 a year lasts 20 years.
+          If a pension covers $5,000 of that spending from day one, withdrawing $20,000
+          a year stretches the same balance to 25 years. Both examples assume fixed
+          withdrawals and exclude taxes, fees and inflation.
+        </p>
         <p>
           We project your current balance forward month by month: each month it grows by your
           expected return, then your withdrawal comes out. If growth consistently outpaces
-          withdrawals, the balance holds steady or keeps growing — otherwise, we find the exact age
+          withdrawals, the balance holds steady or keeps growing — otherwise, we estimate the age
           it hits zero.
         </p>
         <h3>Worked example</h3>

@@ -57,11 +57,11 @@ export default async function BaristaFireCalculatorPage() {
         description="Free Barista FIRE calculator. See if part-time income plus a partial withdrawal still gets you to your full retirement number."
       />
       <Hero
-        eyebrow="Barista FIRE Calculator"
-        title="Bridge to"
-        emphasis="full retirement."
+        eyebrow="Part-time retirement"
+        title="Barista FIRE"
+        emphasis="Calculator"
         suffix=""
-        subhead="See if part-time income plus a partial withdrawal from your savings still gets you to your full retirement number — free, unlimited, no account required."
+        subhead="How much would you need to withdraw while working part time? Compare your earnings with your spending and estimate the balance left at retirement."
       />
       <BaristaCalculator isSignedIn={!!user} />
 

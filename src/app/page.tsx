@@ -12,18 +12,18 @@ import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 export const metadata = pageMetadata({
   title: "Coast FIRE Calculator",
   description:
-    "Free Coast FIRE (Coast FI) calculator, no signup. Find your Coast FIRE number, the age you can stop saving, and see your path to retirement on a chart.",
+    "Use this free Coast FIRE calculator to estimate how much you need invested today and when you could stop contributing. Compare two savings paths without signing up.",
   path: "/",
   ogTitle: "Coast FIRE Calculator",
   ogDescription:
-    "Free Coast FIRE (Coast FI) calculator, no signup. Find your Coast FIRE number, the age you can stop saving, and see your path to retirement on a chart.",
+    "Use this free Coast FIRE calculator to estimate how much you need invested today and when you could stop contributing. Compare two savings paths without signing up.",
 });
 
 const faqItems = [
   {
     question: "What is Coast FIRE?",
     answer:
-      "Coast FIRE is the point where your current invested savings, left completely untouched, will grow through compound returns alone into the amount you need for retirement. Once you hit it, you no longer have to save for retirement — you can \"coast,\" covering just your current living expenses, and still retire on schedule.",
+      "Coast FIRE means your existing investments could grow to your retirement target without further deposits if your assumed return holds. You still need to cover living costs until retirement.",
   },
   {
     question: "How is the coast fire number calculated?",
@@ -43,7 +43,7 @@ const faqItems = [
   {
     question: "Does this account for inflation?",
     answer:
-      "This version uses nominal (non-inflation-adjusted) dollars for simplicity, similar to most FIRE calculators. If you want a real (inflation-adjusted) result, use a lower expected annual return — for example, a 7% nominal return roughly corresponds to a 4-5% real return after typical long-run inflation.",
+      "This version uses nominal (non-inflation-adjusted) dollars for simplicity, similar to most FIRE calculators. If you want a real (inflation-adjusted) result, use a lower expected annual return — for example, 7% nominal growth with 3% inflation gives about 3.9% real growth. Use today’s dollars for spending in that case.",
   },
   {
     question: "Is this financial advice?",
@@ -82,10 +82,11 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
         description="Free Coast FIRE calculator. Find the amount you need invested today to coast to retirement, plus your coast age."
       />
       <Hero
-        eyebrow="Coast FIRE Calculator"
-        title="Find your"
-        emphasis="coast"
-        subhead="The moment your savings can grow to retirement on their own — no more contributions required. Everything after that is just the current carrying you in."
+        eyebrow="Retirement planning"
+        title="Coast FIRE"
+        emphasis="Calculator"
+        suffix=""
+        subhead="How much do you need invested today to stop saving for retirement? Enter your age, savings and spending goal to estimate your Coast FIRE number and when you could reach it."
       />
       <CoastCalculator
         initialInputs={parseCoastShareParams(searchParams)}
@@ -97,13 +98,10 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
         <div className="content-section">
         <h2>What is Coast FIRE?</h2>
         <p>
-          Coast FIRE is the point at which your current retirement savings, left completely
-          untouched, will grow through compound investment returns alone into the full amount you
-          need by your target retirement age — with zero further contributions required. Once you
-          reach it, you can stop saving for retirement entirely and simply cover your everyday living
-          expenses, since your existing investments are already on track to finish the job. This
-          calculator finds that exact dollar amount for you instantly. For a longer explanation
-          with a worked example and how it compares with Barista and Lean FIRE, see{" "}
+          You reach Coast FIRE when your investments could grow to your retirement target
+          without another contribution. You still need income for everyday expenses until then.
+          Actual returns vary, so try a lower growth rate before relying on the estimate.
+          Learn more about{" "}
           <Link href="/what-is-coast-fire">what Coast FIRE means</Link>.
         </p>
         <h3>How your coast number is calculated</h3>
@@ -116,28 +114,25 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
           example, and coast numbers by age, see{" "}
           <Link href="/coast-fire-number">how to calculate your Coast FIRE number</Link>.
         </p>
-        <h3>Coast plan vs. full contributions</h3>
+        <h3>How much would I need at age 35?</h3>
         <p>
-          The chart above plots two paths: continuing your current monthly contributions all the way
-          to retirement, and a &quot;coast plan&quot; where you contribute only until your coast point,
-          then let compounding do the rest. Both should land at or above your retirement target — the
-          coast plan just gets you there with less required from your future self. To see how the
-          required amount changes with your age, see the{" "}
-          <Link href="/coast-fire-number-by-age">Coast FIRE chart by age</Link>.
+          Suppose you want $40,000 a year from age 65. A 4% withdrawal rate gives a target
+          of $1 million. With 30 years to grow at 5% after inflation, you would need about
+          <strong> $231,377 today</strong>. At 3% after inflation, that rises to $411,987.
+          Both estimates use today&apos;s dollars and assume no new deposits or withdrawals.
         </p>
-        <h3>Not coasting — want your full FIRE number instead?</h3>
         <p>
-          If you want to know the age you reach full financial independence at your{" "}
-          <em>current</em> contribution rate — rather than what you&apos;d need today to stop
-          contributing — see our <Link href="/fire-calculator">FIRE calculator</Link>.
+          The chart compares regular contributions with stopping once you reach your coast
+          number. If neither path reaches your goal, try increasing monthly savings or moving
+          retirement later. Compare the <Link href="/coast-fire-number-by-age">targets by age</Link>.
         </p>
-        <h3>Coast FIRE number by age, or Coast vs Barista?</h3>
-        <p>
-          To look up coast numbers at 25 through 55 across common spending targets, see{" "}
-          <Link href="/coast-fire-number-by-age">Coast FIRE number by age</Link>. If you are
-          deciding between leaving investments untouched and a part-time bridge with a small
-          withdrawal, see <Link href="/coast-fire-vs-barista-fire">Coast FIRE vs Barista FIRE</Link>.
-        </p>
+        <h3>Which retirement calculator fits my plan?</h3>
+        <ul>
+          <li>Retiring in 10 to 15 years? Try the <Link href="/coast-fire-calculator-retirement">near-retirement Coast FIRE calculator</Link>.</li>
+          <li>Saving until you can leave work? Estimate your <Link href="/fire-calculator">full FIRE age</Link>.</li>
+          <li>Working part time? Use the <Link href="/barista-fire-calculator">Barista FIRE calculator</Link> to estimate withdrawals or compare <Link href="/coast-fire-vs-barista-fire">Coast and Barista FIRE</Link>.</li>
+          <li>Already withdrawing savings? Estimate <Link href="/how-long-will-my-money-last">how long your money will last</Link>.</li>
+        </ul>
         <p>
           Publishing a personal finance post? You can{" "}
           <Link href="/embed">embed this calculator</Link> on your own site.

@@ -66,23 +66,22 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
         description="Free FIRE calculator. Find your financial independence number and the age you reach it at your current savings rate."
       />
       <Hero
-        eyebrow="FIRE Calculator"
-        title="Find your"
-        emphasis="financial independence"
-        suffix=" number."
-        subhead="See the age you reach financial independence at your current savings rate, and the exact number you need invested to get there. Free, unlimited, no account required."
+        eyebrow="Financial independence"
+        title="FIRE calculator"
+        emphasis="for early retirement"
+        suffix=""
+        subhead="Keep contributing each month and estimate when your investments could cover your spending without a paycheck. Compare your target amount with your projected balance."
       />
       <FireCalculator initialInputs={parseFiShareParams(searchParams)} isSignedIn={!!user} />
 
       <div className="content-section">
         <h2>How this FIRE calculator works</h2>
         <p>
-          A FIRE calculator finds the exact age you reach financial independence — the point where
-          your invested savings can fully cover your living expenses on their own, with no
-          employment income required. We calculate your <strong>FI number</strong> first (desired
-          annual spending divided by your safe withdrawal rate), then project your current savings
-          and monthly contributions forward at your expected annual return to find the exact age
-          your balance crosses it.
+          Divide annual spending by your withdrawal rate to estimate the amount needed
+          to cover expenses without employment income. We project your investments and
+          monthly contributions until your balance reaches that target. If you only want
+          to stop contributing while you keep working, use the{" "}
+          <Link href="/">Coast FIRE calculator</Link>.
         </p>
         <h3>Worked example</h3>
         <p>
@@ -96,12 +95,9 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
           {exampleYears} years of compounding — the calculator above runs this instantly with your
           own numbers.
         </p>
-        <h3>Looking for Coast FIRE instead?</h3>
+        <h3>Compare retirement timelines</h3>
         <p>
-          If you want to know what you&apos;d need invested <em>today</em> to stop contributing
-          entirely and still reach retirement on schedule, that&apos;s a related but different
-          calculation — see our{" "}
-          <Link href="/">Coast FIRE calculator</Link>, or the{" "}
+          Try the{" "}
           <Link href="/coast-fire-calculator-retirement">near-retirement edition</Link> if you&apos;re
           within a decade or two of retiring. Already retired and drawing down savings instead? See{" "}
           <Link href="/how-long-will-my-money-last">how long your money will last</Link>. Planning to

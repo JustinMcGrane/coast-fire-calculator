@@ -223,7 +223,10 @@ export function projectLongevity(vals: LongevityInputs): LongevityResult {
   const series: SeriesPoint[] = [{ age: currentAge, value: balance }];
 
   for (let m = 1; m <= maxMonths; m++) {
-    balance = balance * (1 + monthlyRate) - monthlyWithdrawal;
+    // At zero growth, repeated subtraction can leave a tiny balance for an extra month.
+    balance = annualReturn === 0
+      ? currentSavings - (annualWithdrawal * m) / 12
+      : balance * (1 + monthlyRate) - monthlyWithdrawal;
     if (balance <= 0 && depletionMonth === null) {
       depletionMonth = m;
       balance = 0;
