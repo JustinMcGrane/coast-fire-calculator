@@ -83,6 +83,8 @@ export function project(vals: CoastInputs): CoastResult {
       yearlyCoastOnly.push({ age: ageYears, value: coastOnlyBalance });
     }
 
+    // The partial-year endpoint below must use the balance at retirement.
+    if (m === totalMonths) break;
     balance = balance * (1 + monthlyRate) + monthlyContribution;
     coastOnlyBalance = coastOnlyBalance * (1 + monthlyRate);
   }
@@ -98,6 +100,7 @@ export function project(vals: CoastInputs): CoastResult {
     let b = currentSavings;
     for (let m = 0; m <= totalMonths; m++) {
       if (m % 12 === 0) coastPlan.push({ age: currentAge + m / 12, value: b });
+      if (m === totalMonths) break;
       if (m < coastAgeMonths) {
         b = b * (1 + monthlyRate) + monthlyContribution;
       } else {
@@ -293,7 +296,9 @@ export function projectBarista(vals: BaristaInputs): BaristaResult {
   const series: SeriesPoint[] = [{ age: currentAge, value: balance }];
 
   for (let m = 1; m <= totalMonths; m++) {
-    balance = balance * (1 + monthlyRate) - monthlyWithdrawal;
+    balance = annualReturn === 0
+      ? currentSavings - (annualWithdrawal * m) / 12
+      : balance * (1 + monthlyRate) - monthlyWithdrawal;
     if (balance <= 0 && depletionMonth === null) {
       depletionMonth = m;
       balance = 0;
@@ -308,7 +313,7 @@ export function projectBarista(vals: BaristaInputs): BaristaResult {
     projectedBalanceAtRetirement: Math.max(balance, 0),
     meetsTarget: balance >= retirementNumber,
     series,
-    depletesBeforeRetirement: depletionMonth !== null,
+    depletesBeforeRetirement: depletionMonth !== null && depletionMonth < totalMonths,
     depletionAge: depletionMonth !== null ? currentAge + depletionMonth / 12 : null,
   };
 }
