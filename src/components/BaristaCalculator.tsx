@@ -90,6 +90,15 @@ export default function BaristaCalculator({
         need a smaller gap withdrawal, more part-time income, or a later full-retirement age.
       </>
     );
+  } else if (result.depletionAge !== null) {
+    statusClass = "pending";
+    statusText = "Runs out at retirement";
+    statusCopy = (
+      <>
+        Your projected balance reaches <strong>$0</strong> in your retirement month at age {vals.retireAge}.
+        You would have no savings left for full retirement.
+      </>
+    );
   } else if (result.meetsTarget) {
     statusClass = "reached";
     statusText = "Barista FIRE works";
