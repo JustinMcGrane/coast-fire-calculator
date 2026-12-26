@@ -102,7 +102,7 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
         <h3>Compare retirement timelines</h3>
         <p>
           Try the{" "}
-          <Link href="/coast-fire-calculator-retirement">Coast FIRE calculator for the last 10 to 15 years before retirement</Link> to test a shorter savings timeline. Already retired and drawing down savings instead? See{" "}
+          <Link href="/coast-fire-calculator-retirement">near-retirement Coast FIRE calculator</Link> if you plan to retire in 10 to 15 years. Already retired and drawing down savings instead? See{" "}
           <Link href="/how-long-will-my-money-last">how long your money will last</Link>. Planning to
           downshift to part-time work along the way? See our{" "}
           <Link href="/barista-fire-calculator">Barista FIRE calculator</Link>.
