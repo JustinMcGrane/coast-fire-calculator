@@ -1,6 +1,7 @@
+import { acceptsEvent, canSync } from "@/lib/billing-guard";
 import { NextResponse } from "next/server";
 import Stripe from "stripe";
-import { stripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { SubscriptionStatusValue } from "@/lib/types";
 
@@ -25,6 +26,10 @@ async function upsertFromSubscription(
   userId: string,
   subscription: Stripe.Subscription
 ) {
+  const { data: current, error: readError } = await admin.from("subscription_status")
+    .select("stripe_subscription_id, status").eq("user_id", userId).maybeSingle();
+  if (readError) throw readError;
+  if (!canSync(current?.stripe_subscription_id, current?.status, subscription.id, subscription.status)) return;
   const price = subscription.items.data[0]?.price;
   const { error } = await admin.from("subscription_status").upsert({
     user_id: userId,
@@ -47,7 +52,8 @@ export async function POST(request: Request) {
 
   let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!);
+    event = getStripe().webhooks.constructEvent(body, signature, process.env.STRIPE_WEBHOOK_SECRET!);
+    if (!acceptsEvent(event.livemode)) throw new Error("Wrong Stripe environment.");
   } catch (err) {
     return NextResponse.json(
       { error: `Webhook signature verification failed: ${(err as Error).message}` },
@@ -63,14 +69,14 @@ export async function POST(request: Request) {
         const session = event.data.object as Stripe.Checkout.Session;
         const userId = session.client_reference_id || session.metadata?.supabase_user_id;
         if (userId && session.subscription) {
-          const subscription = await stripe.subscriptions.retrieve(session.subscription as string);
+          const subscription = await getStripe().subscriptions.retrieve(session.subscription as string);
           await upsertFromSubscription(admin, userId, subscription);
         }
         break;
       }
       case "customer.subscription.updated":
       case "customer.subscription.created": {
-        const subscription = event.data.object as Stripe.Subscription;
+        const subscription = await getStripe().subscriptions.retrieve(event.data.object.id);
         const userId = subscription.metadata?.supabase_user_id;
         if (userId) {
           await upsertFromSubscription(admin, userId, subscription);
@@ -95,7 +101,8 @@ export async function POST(request: Request) {
         const { error: cancelError } = await admin
           .from("subscription_status")
           .update({ status: "canceled", updated_at: new Date().toISOString() })
-          .eq("stripe_customer_id", customerId);
+          .eq("stripe_customer_id", customerId)
+          .eq("stripe_subscription_id", subscription.id);
         if (cancelError) throw new Error(`subscription_status cancel failed: ${cancelError.message}`);
         break;
       }
