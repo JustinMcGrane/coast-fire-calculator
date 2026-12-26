@@ -13,11 +13,11 @@ import { parseLongevityShareParams, type SearchParams } from "@/lib/shareParams"
 export const metadata = pageMetadata({
   title: "How Long Will My Money Last? Retirement Calculator",
   description:
-    "See how many years your retirement savings will last at your withdrawal and expected return. Free calculator with a balance chart, no signup.",
+    "Estimate how long your retirement savings could last. Enter your balance, annual withdrawals and expected return, then compare the results on a balance chart.",
   path: "/how-long-will-my-money-last",
   ogTitle: "How Long Will My Money Last? Retirement Calculator | Coast",
   ogDescription:
-    "Free, no signup needed — see exactly how long your retirement savings will last.",
+    "Estimate how long your savings could last at different withdrawal amounts.",
 });
 
 const faqItems = [
@@ -99,9 +99,10 @@ export default async function HowLongWillMyMoneyLastPage({
         </p>
         <h3>Still building toward retirement?</h3>
         <p>
-          If you haven&apos;t retired yet and want to know what you need <em>invested today</em> to
-          reach your number, see our <Link href="/">Coast FIRE calculator</Link> or the general{" "}
-          <Link href="/fire-calculator">FIRE calculator</Link>.
+          If you plan to keep working but pause contributions, use the{" "}
+          <Link href="/">Coast FIRE calculator</Link> to estimate how much you need invested today.
+          If you plan to keep saving until you retire, use the{" "}
+          <Link href="/fire-calculator">FIRE calculator</Link> to estimate your retirement age.
         </p>
         <h3>How long will $300k, $500k, or $1 million last?</h3>
         <p>
@@ -214,10 +215,6 @@ export default async function HowLongWillMyMoneyLastPage({
             savings may have to carry more of the early years.
           </li>
         </ul>
-        <p>
-          Still building toward retirement? See the <Link href="/">Coast FIRE calculator</Link> or
-          the <Link href="/fire-calculator">FIRE calculator</Link>.
-        </p>
       </div>
 
       <LastUpdated />
