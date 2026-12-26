@@ -1,6 +1,7 @@
+import { billingOrigin } from "@/lib/billing-guard";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
-import { stripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 import { SITE_URL } from "@/lib/site";
 
 export async function POST() {
@@ -20,9 +21,9 @@ export async function POST() {
     return NextResponse.json({ error: "No billing account found" }, { status: 404 });
   }
 
-  const session = await stripe.billingPortal.sessions.create({
+  const session = await getStripe().billingPortal.sessions.create({
     customer: sub.stripe_customer_id,
-    return_url: `${SITE_URL}/dashboard`,
+    return_url: `${billingOrigin(SITE_URL)}/dashboard`,
   });
 
   return NextResponse.json({ url: session.url });
