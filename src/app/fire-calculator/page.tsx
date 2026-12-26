@@ -10,13 +10,13 @@ import { pageMetadata } from "@/lib/seo";
 import { parseFiShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
-  title: "FIRE Calculator — Your FI Number & FI Age, Free",
+  title: "FIRE Calculator – Estimate Your Early Retirement Age",
   description:
-    "Free FIRE calculator — no signup needed. Instantly find the age you reach financial independence and the exact number you need invested to get there.",
+    "Estimate your financial independence number and the age you could retire. See how monthly savings, investment returns and spending affect your timeline.",
   path: "/fire-calculator",
-  ogTitle: "FIRE Calculator — Your FI Number & FI Age, Free | Coast",
+  ogTitle: "FIRE Calculator – Estimate Your Early Retirement Age | Coast",
   ogDescription:
-    "Free, no signup needed — find the age you reach financial independence at your current savings rate.",
+    "See when your investments could cover your spending if you keep saving each month.",
 });
 
 const faqItems = [
@@ -63,7 +63,7 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
         idPath="/fire-calculator"
         name="FIRE Calculator"
         urlPath="/fire-calculator"
-        description="Free FIRE calculator. Find your financial independence number and the age you reach it at your current savings rate."
+        description="Estimate your financial independence number and retirement age with ongoing monthly contributions."
       />
       <Hero
         eyebrow="Financial independence"
@@ -79,9 +79,13 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
         <p>
           Divide annual spending by your withdrawal rate to estimate the amount needed
           to cover expenses without employment income. We project your investments and
-          monthly contributions until your balance reaches that target. If you only want
-          to stop contributing while you keep working, use the{" "}
-          <Link href="/">Coast FIRE calculator</Link>.
+          monthly contributions until your balance reaches that target.
+        </p>
+        <h3>When can I stop saving versus stop working?</h3>
+        <p>
+          Use the <Link href="/">Coast FIRE calculator</Link> to see when you could stop
+          contributing while your paycheck still covers your bills. Use this FIRE calculator
+          to estimate when your investments could cover those bills instead.
         </p>
         <h3>Worked example</h3>
         <p>
@@ -98,8 +102,7 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
         <h3>Compare retirement timelines</h3>
         <p>
           Try the{" "}
-          <Link href="/coast-fire-calculator-retirement">near-retirement edition</Link> if you&apos;re
-          within a decade or two of retiring. Already retired and drawing down savings instead? See{" "}
+          <Link href="/coast-fire-calculator-retirement">Coast FIRE calculator for the last 10 to 15 years before retirement</Link> to test a shorter savings timeline. Already retired and drawing down savings instead? See{" "}
           <Link href="/how-long-will-my-money-last">how long your money will last</Link>. Planning to
           downshift to part-time work along the way? See our{" "}
           <Link href="/barista-fire-calculator">Barista FIRE calculator</Link>.

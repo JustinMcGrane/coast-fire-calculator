@@ -10,13 +10,13 @@ import { pageMetadata } from "@/lib/seo";
 import { parseCoastShareParams, type SearchParams } from "@/lib/shareParams";
 
 export const metadata = pageMetadata({
-  title: "Coast FIRE Calculator",
+  title: "Coast FIRE Calculator – When Can I Stop Saving?",
   description:
-    "Use this free Coast FIRE calculator to estimate how much you need invested today and when you could stop contributing. Compare two savings paths without signing up.",
+    "Estimate your Coast FIRE number and the age you could stop saving for retirement. Compare your projected balance with and without new contributions.",
   path: "/",
-  ogTitle: "Coast FIRE Calculator",
+  ogTitle: "Coast FIRE Calculator – When Can I Stop Saving?",
   ogDescription:
-    "Use this free Coast FIRE calculator to estimate how much you need invested today and when you could stop contributing. Compare two savings paths without signing up.",
+    "Estimate your Coast FIRE number and the age you could stop saving for retirement. Compare your projected balance with and without new contributions.",
 });
 
 const faqItems = [
@@ -129,7 +129,7 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
         <h3>Which retirement calculator fits my plan?</h3>
         <ul>
           <li>Retiring in 10 to 15 years? Try the <Link href="/coast-fire-calculator-retirement">near-retirement Coast FIRE calculator</Link>.</li>
-          <li>Saving until you can leave work? Estimate your <Link href="/fire-calculator">full FIRE age</Link>.</li>
+          <li>Want to know when you could stop working? Use the <Link href="/fire-calculator">FIRE calculator for early retirement</Link> to include ongoing monthly savings.</li>
           <li>Working part time? Use the <Link href="/barista-fire-calculator">Barista FIRE calculator</Link> to estimate withdrawals or compare <Link href="/coast-fire-vs-barista-fire">Coast and Barista FIRE</Link>.</li>
           <li>Already withdrawing savings? Estimate <Link href="/how-long-will-my-money-last">how long your money will last</Link>.</li>
         </ul>
