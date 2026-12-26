@@ -81,7 +81,7 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
           to cover expenses without employment income. We project your investments and
           monthly contributions until your balance reaches that target.
         </p>
-        <h3>When can I stop saving versus stop working?</h3>
+        <h3>Can I stop saving before I stop working?</h3>
         <p>
           Use the <Link href="/">Coast FIRE calculator</Link> to see when you could stop
           contributing while your paycheck still covers your bills. Use this FIRE calculator
