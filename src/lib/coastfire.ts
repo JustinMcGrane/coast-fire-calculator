@@ -195,6 +195,8 @@ export interface LongevityInputs {
   currentSavings: number;
   annualWithdrawal: number;
   annualReturn: number;
+  // Absent on scenarios saved before this field existed; treated as 0 (fixed withdrawals).
+  inflationRate?: number;
 }
 
 export interface LongevityResult {
@@ -209,32 +211,39 @@ export const DEFAULT_LONGEVITY_INPUTS: LongevityInputs = {
   currentSavings: 1000000,
   annualWithdrawal: 45000,
   annualReturn: 5,
+  inflationRate: 3,
 };
 
 const LONGEVITY_MAX_YEARS = 60;
 
-// The inverse question from projectFI(): given a starting balance and a fixed
+// The inverse question from projectFI(): given a starting balance and a
 // withdrawal, how long does it last (rather than how long to reach a target)?
 export function projectLongevity(vals: LongevityInputs): LongevityResult {
-  const { currentAge, currentSavings, annualWithdrawal, annualReturn } = vals;
+  const { currentAge, currentSavings, annualWithdrawal, annualReturn, inflationRate = 0 } = vals;
   const monthlyRate = Math.pow(1 + annualReturn / 100, 1 / 12) - 1;
-  const monthlyWithdrawal = annualWithdrawal / 12;
+  const inflationFactor = 1 + inflationRate / 100;
+  let monthlyWithdrawal = annualWithdrawal / 12;
   const maxMonths = LONGEVITY_MAX_YEARS * 12;
 
   let balance = currentSavings;
   let depletionMonth: number | null = balance <= 0 ? 0 : null;
+  let keepsPaceWithWithdrawals = annualWithdrawal <= 0;
   const series: SeriesPoint[] = [{ age: currentAge, value: balance }];
 
   for (let m = 1; m <= maxMonths; m++) {
     // At zero growth, repeated subtraction can leave a tiny balance for an extra month.
-    balance = annualReturn === 0
+    balance = annualReturn === 0 && inflationRate === 0
       ? currentSavings - (annualWithdrawal * m) / 12
       : balance * (1 + monthlyRate) - monthlyWithdrawal;
     if (balance <= 0 && depletionMonth === null) {
       depletionMonth = m;
       balance = 0;
     }
+    // Every year repeats the same proportions, so a balance that holds its inflation-adjusted
+    // value through year one holds it forever, and one that slips keeps slipping.
+    if (m === 12 && balance / inflationFactor >= currentSavings) keepsPaceWithWithdrawals = true;
     if (m % 12 === 0) {
+      monthlyWithdrawal *= inflationFactor;
       series.push({ age: currentAge + m / 12, value: Math.max(balance, 0) });
       if (depletionMonth !== null) break;
     }
@@ -244,7 +253,7 @@ export function projectLongevity(vals: LongevityInputs): LongevityResult {
     yearsLasting: depletionMonth !== null ? depletionMonth / 12 : null,
     ageMoneyRunsOut: depletionMonth !== null ? currentAge + depletionMonth / 12 : null,
     series,
-    lastsIndefinitely: depletionMonth === null,
+    lastsIndefinitely: depletionMonth === null && keepsPaceWithWithdrawals,
   };
 }
 

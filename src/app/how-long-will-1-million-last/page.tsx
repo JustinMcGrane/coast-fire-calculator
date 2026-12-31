@@ -38,6 +38,7 @@ const prefilled: LongevityInputs = {
   currentSavings: AMOUNT,
   annualWithdrawal: AMOUNT * LONGEVITY_PAGE_DEFAULTS.withdrawalRate,
   annualReturn: LONGEVITY_PAGE_DEFAULTS.annualReturn,
+  inflationRate: 0,
 };
 
 const defaultResult = longevityFor(prefilled);

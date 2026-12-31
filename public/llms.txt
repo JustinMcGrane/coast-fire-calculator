@@ -11,7 +11,7 @@ Coast FIRE (Financial Independence, Retire Early) is the point at which current 
 - [Coast FIRE Retirement Calculator](https://www.getcoastfire.com/coast-fire-calculator-retirement): the same Coast FIRE math for people within a decade or two of retiring.
 - [FIRE Calculator](https://www.getcoastfire.com/fire-calculator): age at which full financial independence is reached at the current contribution rate.
 - [Barista FIRE Calculator](https://www.getcoastfire.com/barista-fire-calculator): part-time income plus a partial withdrawal from savings, bridging to full retirement.
-- [How Long Will My Money Last?](https://www.getcoastfire.com/how-long-will-my-money-last): retirement drawdown calculator — how long savings last given a withdrawal amount and expected return.
+- [How Long Will My Money Last?](https://www.getcoastfire.com/how-long-will-my-money-last): retirement drawdown calculator — how long savings last given a withdrawal amount, expected return, and inflation rate.
 
 ## Guides and lookup pages
 
@@ -88,21 +88,22 @@ Same retirement number and monthly compounding with contributions. The FI age is
 ```
 monthlyWithdrawal = annualWithdrawal / 12
 balance = balance * (1 + monthlyRate) - monthlyWithdrawal
+every 12 months: monthlyWithdrawal = monthlyWithdrawal * (1 + inflationRate / 100)
 ```
 
-The projection stops when the balance reaches zero, or after 60 years if it never depletes. Withdrawals stay constant in dollars; they are not increased for inflation.
+The projection stops when the balance reaches zero, or after 60 years if it has not depleted. The main longevity calculator defaults to 3% inflation; users can set it to 0% for a fixed withdrawal. The $300k, $500k, and $1 million pages start at 0%, and their tables use fixed withdrawals.
 
 ### Barista FIRE (`projectBarista()`)
 
-Same monthly drawdown as longevity, using the annual gap withdrawal after part-time income. At the target retirement age the remaining balance is compared with `retirementNumber`. A $0 gap withdrawal matches the Coast FIRE coast-only path.
+Same monthly drawdown as longevity but with fixed withdrawals (no inflation increase), using the annual gap withdrawal after part-time income. At the target retirement age the remaining balance is compared with `retirementNumber`. A $0 gap withdrawal matches the Coast FIRE coast-only path.
 
 ### Nominal vs real returns
 
-Coast treats the expected annual return as entered. It does not automatically subtract inflation, so results are **nominal** unless the user supplies a **real** (inflation-adjusted) return.
+Coast treats the expected annual return as entered. It does not automatically subtract inflation from returns, so results are **nominal** unless the user supplies a **real** (inflation-adjusted) return.
 
 - Enter a nominal return (for example 7%) to project nominal future dollars.
 - Enter a lower real return (for example 4–5% as a rough stand-in for 7% nominal after typical long-run inflation) to approximate today's purchasing power.
-- Longevity withdrawals stay flat in nominal dollars. If spending would rise with inflation, savings last a shorter time than the calculator shows.
+- The savings longevity calculator is the exception on spending: it raises withdrawals each year by the inflation rate entered. Pair it with a nominal return, or use a real return with inflation set to 0%.
 
 The model also omits taxes, Social Security, pensions, and contribution-limit rules unless the user folds those effects into spending, withdrawals, or the return assumption.
 

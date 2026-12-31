@@ -16,7 +16,7 @@ export function formatHeadline(scenario: ScenarioRow): string {
     case "fire":
       return v !== null ? `FI age ${v.toFixed(1)}` : "Beyond 60-year horizon";
     case "longevity":
-      return v !== null ? `Runs out at age ${v.toFixed(1)}` : "Lasts indefinitely";
+      return v !== null ? `Runs out at age ${v.toFixed(1)}` : "Lasts 60+ years";
     case "barista":
       return v !== null ? `Projected balance ${fmtUSD(v)}` : "Projected balance —";
   }
