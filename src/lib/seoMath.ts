@@ -68,7 +68,7 @@ export function retirementNumber(desiredSpending: number, swr: number): number {
 }
 
 export function longevityYearsLabel(result: LongevityResult): string {
-  if (result.lastsIndefinitely || result.yearsLasting === null) return "60+";
+  if (result.yearsLasting === null) return "60+";
   return result.yearsLasting.toFixed(1);
 }
 
@@ -92,7 +92,7 @@ export function baristaProjection(inputs: BaristaInputs) {
 }
 
 export function formatYearsPhrase(result: LongevityResult): string {
-  if (result.lastsIndefinitely || result.yearsLasting === null) {
+  if (result.yearsLasting === null) {
     return "at least 60 years (the calculator's projection window)";
   }
   return `${result.yearsLasting.toFixed(1)} years`;

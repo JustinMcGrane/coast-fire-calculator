@@ -24,12 +24,12 @@ const faqItems = [
   {
     question: "How do I calculate how long my retirement savings will last?",
     answer:
-      "Start with your current balance, then subtract your annual withdrawal while adding investment growth each year. If growth outpaces withdrawals, the balance can last indefinitely; if withdrawals outpace growth, it depletes at a calculable age. This calculator runs that projection month by month with your own numbers.",
+      "Start with your current balance, then subtract your annual withdrawal while adding investment growth each year. If growth keeps up with withdrawals as they rise with inflation, the balance can last indefinitely; if not, it depletes at a calculable age. This calculator runs that projection month by month with your own numbers.",
   },
   {
     question: "What withdrawal rate is 'safe' so my money doesn't run out?",
     answer:
-      "The traditional guideline is a 4% initial withdrawal rate (adjusted for inflation each year), based on historical market returns holding up over a 30-year retirement. This calculator uses a fixed nominal withdrawal for simplicity — try lowering your withdrawal amount or raising your expected return to see how the runway changes.",
+      "The traditional guideline is a 4% initial withdrawal rate (adjusted for inflation each year), based on historical market returns holding up over a 30-year retirement. This calculator raises your withdrawal 3% a year by default, and you can change that rate or set it to 0% for a fixed withdrawal. Try different withdrawal amounts to see how the runway changes.",
   },
   {
     question: "Is this the same as a Coast FIRE calculator?",
@@ -85,17 +85,18 @@ export default async function HowLongWillMyMoneyLastPage({
         </p>
         <p>
           We project your current balance forward month by month: each month it grows by your
-          expected return, then your withdrawal comes out. If growth consistently outpaces
-          withdrawals, the balance holds steady or keeps growing — otherwise, we estimate the age
+          expected return, then your withdrawal comes out. Once a year, the withdrawal goes up by
+          the inflation rate you enter. If growth consistently outpaces withdrawals, the balance holds steady or keeps growing — otherwise, we estimate the age
           it hits zero.
         </p>
         <h3>Worked example</h3>
         <p>
           At <strong>{fmtUSD(1000000)}</strong> saved, withdrawing <strong>$45,000/year</strong>, with
-          a <strong>5% expected annual return</strong> starting at age 60: growth (roughly $50,000/year
-          at 5%) slightly outpaces the withdrawal, so the balance holds — a small change in either
-          number can flip that balance the other way, which is exactly why it&apos;s worth checking
-          your own numbers above rather than relying on a rule of thumb.
+          a <strong>5% expected annual return</strong> and <strong>3% inflation</strong> starting at age
+          60, the money lasts about 29.7 years, to around age 89.7. In the first year, growth (roughly
+          $50,000 at 5%) covers the withdrawal, but by year 5 the withdrawal has risen to $50,648 and
+          the balance starts to fall. With inflation set to 0%, the same balance never runs
+          out.
         </p>
         <h3>Still building toward retirement?</h3>
         <p>
@@ -115,8 +116,9 @@ export default async function HowLongWillMyMoneyLastPage({
         <h2>How long savings last by withdrawal rate and return</h2>
         <p>
           The table starts with $1,000,000 at age 60. Each cell shows two numbers:{" "}
-          <strong>years the money lasts with a fixed withdrawal</strong> (what this calculator
-          assumes) / <strong>years it lasts if the withdrawal rises 3% a year with inflation</strong>.
+          <strong>years the money lasts with a fixed withdrawal</strong> (inflation set to 0%) /{" "}
+          <strong>years it lasts if the withdrawal rises 3% a year with inflation</strong> (this
+          calculator&apos;s default).
           &quot;60+&quot; means the balance doesn&apos;t run out within the calculator&apos;s 60-year
           window.
         </p>
@@ -139,29 +141,29 @@ export default async function HowLongWillMyMoneyLastPage({
           ]}
         />
         <p>
-          With the page defaults ($45,000 a year, 5% return), the fixed withdrawal lasts 60+ years.
-          If that withdrawal rises 3% a year, the same savings run out after about 29.7 years,
-          around age 89.7. The fixed-withdrawal result can look safer than an inflation-adjusted
+          With $45,000 a year and a 5% return, a fixed withdrawal lasts 60+ years. If that
+          withdrawal rises 3% a year, the page default, the same savings run out after about 29.7
+          years, around age 89.7. The fixed-withdrawal result can look safer than an inflation-adjusted
           plan.
         </p>
 
         <h2>Inflation and real returns</h2>
         <p>
-          This calculator uses a fixed nominal withdrawal. It doesn&apos;t raise your spending each
-          year for inflation. Over a long retirement, that matters: at 3% inflation, a $45,000
+          This calculator raises your withdrawal once a year by the inflation rate you enter, 3% by
+          default. Enter your withdrawal in today&apos;s dollars and a nominal return. Over a long retirement, that matters: at 3% inflation, a $45,000
           withdrawal becomes $58,715 in year 10, $78,908 in year 20, and $106,045 in year 30.
         </p>
-        <p>Two ways to get a more realistic answer:</p>
+        <p>Two ways to test your plan further:</p>
         <ul>
           <li>
-            <strong>Lower the return.</strong> Enter a real return instead of a nominal one. Real
+            <strong>Think in real returns.</strong> If you prefer to work in today&apos;s dollars,
+            enter a real return and set inflation to 0%, so inflation isn&apos;t counted twice. Real
             return = (1 + nominal return) ÷ (1 + inflation) − 1. For example, a 5% nominal return
-            with 3% inflation is about a 1.9% real return. This approximates inflation-adjusted
-            withdrawals.
+            with 3% inflation is about a 1.9% real return.
           </li>
           <li>
-            <strong>Test a higher withdrawal.</strong> Enter the spending you expect later in
-            retirement, not just this year&apos;s spending.
+            <strong>Test higher inflation.</strong> Some costs, such as healthcare, can rise faster
+            than prices overall. Try 4% or 5% to see how much sooner the money runs out.
           </li>
         </ul>
         <ContentTable
@@ -186,9 +188,9 @@ export default async function HowLongWillMyMoneyLastPage({
           ]}
         />
         <p>
-          The 4% rule assumes withdrawals rise with inflation each year. This calculator keeps the
-          withdrawal fixed, so compare the two columns in the table above before relying on a rule
-          of thumb.
+          The 4% rule assumes withdrawals rise with inflation each year, as this calculator does by
+          default. The rule is based on historical returns that varied from year to year, while the
+          calculator uses one constant return, so the two won&apos;t match exactly.
         </p>
 
         <h2>Common mistakes</h2>

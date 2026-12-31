@@ -40,6 +40,13 @@ export default function LongevityAmountGuide({
     annualWithdrawal: defaultWithdrawal,
     annualReturn,
   });
+  const inflationResult = longevityFor({
+    currentAge,
+    currentSavings: amount,
+    annualWithdrawal: defaultWithdrawal,
+    annualReturn,
+    inflationRate: 3,
+  });
 
   const rateRows = LONGEVITY_WITHDRAWAL_RATES.map((rate) => {
     const withdrawal = amount * rate;
@@ -65,8 +72,9 @@ export default function LongevityAmountGuide({
           with {fmtUSD(amount)}, a {(withdrawalRate * 100).toFixed(0)}% first-year withdrawal is{" "}
           {fmtUSD(defaultWithdrawal)} per year ({fmtMonthlyUSD(defaultWithdrawal / 12)} per month).
           At a {annualReturn}% expected return, with that withdrawal held fixed, the portfolio lasts{" "}
-          <strong>{formatYearsPhrase(defaultResult)}</strong>. Change the calculator inputs above to
-          test a different withdrawal, return, or starting age.
+          <strong>{formatYearsPhrase(defaultResult)}</strong>. If the withdrawal rises 3% a year with
+          inflation instead, it lasts <strong>{formatYearsPhrase(inflationResult)}</strong>. Change the calculator inputs above to
+          test a different withdrawal, return, inflation rate, or starting age.
         </p>
       </div>
 
@@ -111,8 +119,9 @@ export default function LongevityAmountGuide({
           much as the withdrawal rate.
         </li>
         <li>
-          This calculator does not inflate withdrawals each year. If spending rises with inflation,
-          the money lasts a shorter time than the table shows.
+          These tables do not raise withdrawals each year. If spending rises with inflation, the
+          money lasts a shorter time than they show. Enter an inflation rate in the calculator above
+          to include it.
         </li>
       </ul>
 

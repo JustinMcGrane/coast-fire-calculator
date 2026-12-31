@@ -37,6 +37,7 @@ const prefilled: LongevityInputs = {
   currentSavings: AMOUNT,
   annualWithdrawal: AMOUNT * LONGEVITY_PAGE_DEFAULTS.withdrawalRate,
   annualReturn: LONGEVITY_PAGE_DEFAULTS.annualReturn,
+  inflationRate: 0,
 };
 
 const defaultResult = longevityFor(prefilled);
@@ -79,7 +80,7 @@ const faqItems = [
   {
     question: "Does this account for inflation?",
     answer:
-      "No. Withdrawals stay constant in nominal dollars, matching the calculator. If you raise spending with inflation, $300,000 lasts a shorter time than the tables show. Try a lower expected return as a rough real-return check.",
+      "The tables on this page don't: they keep withdrawals constant in nominal dollars. If spending rises with inflation, $300,000 lasts a shorter time than they show. To include it, enter a yearly increase, such as 3%, in the calculator's inflation field.",
   },
 ];
 

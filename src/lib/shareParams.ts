@@ -40,6 +40,7 @@ const LONGEVITY_FIELDS: NumericField<LongevityInputs>[] = [
   { key: "currentSavings", min: 0, max: 1_000_000_000_000 },
   { key: "annualWithdrawal", min: 0, max: 1_000_000_000 },
   { key: "annualReturn", min: 0, max: 15 },
+  { key: "inflationRate", min: 0, max: 15 },
 ];
 
 const PLAIN_NUMBER = /^-?\d+(\.\d+)?$/;
@@ -108,7 +109,15 @@ export function parseLongevityShareParams(
   searchParams: SearchParams | undefined,
   defaults: LongevityInputs = DEFAULT_LONGEVITY_INPUTS
 ): LongevityInputs {
-  return parseFields(searchParams, defaults, LONGEVITY_FIELDS);
+  // Links shared before the inflation field existed assumed fixed withdrawals.
+  const isOlderLink =
+    hasShareParams(searchParams, LONGEVITY_SHARE_KEYS) &&
+    !hasShareParams(searchParams, ["inflationRate"]);
+  return parseFields(
+    searchParams,
+    isOlderLink ? { ...defaults, inflationRate: 0 } : defaults,
+    LONGEVITY_FIELDS
+  );
 }
 
 export function serializeShareParams(values: object): string {

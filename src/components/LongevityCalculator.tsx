@@ -24,6 +24,7 @@ const FIELD_DEFS: {
   { key: "currentSavings", label: "Current invested savings", prefix: "$", min: 0, step: 1000 },
   { key: "annualWithdrawal", label: "Annual withdrawal / spending", prefix: "$", min: 0, step: 1000 },
   { key: "annualReturn", label: "Expected annual return", suffix: "%", min: 0, max: 15, step: 0.1 },
+  { key: "inflationRate", label: "Yearly increase in spending (inflation)", suffix: "%", min: 0, max: 15, step: 0.1 },
 ];
 
 export default function LongevityCalculator({
@@ -39,6 +40,7 @@ export default function LongevityCalculator({
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   const result = useMemo(() => projectLongevity(vals), [vals]);
+  const inflationRate = vals.inflationRate ?? 0;
   useShareableUrl(vals);
 
   const {
@@ -81,16 +83,26 @@ export default function LongevityCalculator({
     statusText = "Lasts indefinitely";
     statusCopy = (
       <>
-        At this withdrawal rate, your growth outpaces your spending — your balance doesn&apos;t run
-        out within 60 years; it holds steady or keeps growing.
+        {inflationRate > 0
+          ? "At these numbers, growth covers your withdrawals even as they rise with inflation, so your balance doesn’t run out."
+          : "At these numbers, growth covers your withdrawals, so your balance doesn’t run out. This assumes your spending never rises. Enter an inflation rate to see a more realistic result."}
       </>
     );
-  } else if (result.ageMoneyRunsOut !== null) {
-    statusClass = "pending";
+  } else if (result.ageMoneyRunsOut === null) {
+    statusText = "Lasts 60+ years, not forever";
+    statusCopy = (
+      <>
+        Your savings last longer than the 60 years this calculator projects, but growth
+        doesn&apos;t fully keep up with your withdrawals, so they would eventually run out.
+      </>
+    );
+  } else {
     statusText = "Runs out";
     statusCopy = (
       <>
-        At this withdrawal rate, your savings run out around age{" "}
+        {inflationRate > 0
+          ? `If your spending rises ${inflationRate}% a year, your savings`
+          : "At this withdrawal rate, your savings"} run out around age{" "}
         <strong>{result.ageMoneyRunsOut.toFixed(1)}</strong> — about{" "}
         <strong>{result.yearsLasting!.toFixed(1)} years</strong> from now.
       </>
@@ -109,7 +121,7 @@ export default function LongevityCalculator({
               key={field.key}
               id={`lv-${field.key}`}
               label={field.label}
-              value={vals[field.key]}
+              value={vals[field.key] ?? 0}
               prefix={field.prefix}
               suffix={field.suffix}
               min={field.min}
@@ -126,10 +138,10 @@ export default function LongevityCalculator({
             <span>{statusText}</span>
           </div>
           <div className="big-number">
-            {result.lastsIndefinitely ? "60+ yrs" : result.ageMoneyRunsOut!.toFixed(1)}
+            {result.ageMoneyRunsOut === null ? "60+ yrs" : result.ageMoneyRunsOut.toFixed(1)}
           </div>
           <div className="big-number-label">
-            {result.lastsIndefinitely ? "your money lasts at least this long" : "the age your money runs out"}
+            {result.ageMoneyRunsOut === null ? "your money lasts at least this long" : "the age your money runs out"}
           </div>
           <div className="status-copy">{statusCopy}</div>
 
@@ -171,8 +183,8 @@ export default function LongevityCalculator({
       />
 
       <p className="foot-note">
-        Estimates only, based on a constant annual return and constant withdrawals — real markets
-        don&apos;t move in a straight line. Not financial advice.
+        Estimates only, based on a constant annual return and constant inflation — real markets don&apos;t
+        move in a straight line. Not financial advice.
       </p>
     </div>
   );

@@ -101,7 +101,8 @@ export default function AboutPage() {
           <li>
             <strong>Returns are nominal:</strong> results aren&apos;t adjusted for inflation unless
             you enter a lower, inflation-adjusted (real) return. Real return = (1 + nominal return)
-            ÷ (1 + inflation) − 1.
+            ÷ (1 + inflation) − 1. The savings longevity calculator also has an inflation field that
+            raises withdrawals each year.
           </li>
           <li>
             <strong>The 4% rule:</strong> the default 4% safe withdrawal rate comes from research on
