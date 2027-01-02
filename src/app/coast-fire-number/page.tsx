@@ -56,7 +56,8 @@ function coastNumberAtAge(currentAge: number, retireAge: number, retirementNumbe
   return retirementNumber / Math.pow(1 + annualReturn / 100, years);
 }
 
-export default async function CoastFireNumberPage({ searchParams }: { searchParams?: SearchParams }) {
+export default async function CoastFireNumberPage({ searchParams }: { searchParams?: Promise<SearchParams> }) {
+  const sharedParams = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -80,7 +81,7 @@ export default async function CoastFireNumberPage({ searchParams }: { searchPara
         emphasis="coast fire number"
         subhead="Your coast fire number is the specific dollar amount you need invested today — untouched — to coast to your retirement target. Use the formula below, then plug in your numbers with the calculator."
       />
-      <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
+      <CoastCalculator initialInputs={parseCoastShareParams(sharedParams)} isSignedIn={!!user} />
 
       <div className="content-section">
         <h2>What is my coast fire number?</h2>

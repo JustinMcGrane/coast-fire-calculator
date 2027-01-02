@@ -56,8 +56,9 @@ const faqItems = [
 export default async function CoastFireRetirementPage({
   searchParams,
 }: {
-  searchParams?: SearchParams;
+  searchParams?: Promise<SearchParams>;
 }) {
+  const sharedParams = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -79,7 +80,7 @@ export default async function CoastFireRetirementPage({
         subhead="Test whether your current savings could reach your retirement goal without new contributions. Try retiring two years later to see how a shorter or longer timeline changes the amount you need today."
       />
       <CoastCalculator
-        initialInputs={parseCoastShareParams(searchParams, nearRetirementDefaults)}
+        initialInputs={parseCoastShareParams(sharedParams, nearRetirementDefaults)}
         isSignedIn={!!user}
       />
 

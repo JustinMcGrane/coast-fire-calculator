@@ -12,6 +12,9 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  // Next 15 streams <title>, description and canonical into <body> on dynamic pages.
+  // Every page here is dynamic, so keep them in <head> for all visitors and crawlers.
+  htmlLimitedBots: /.*/,
   async redirects() {
     return [
       {

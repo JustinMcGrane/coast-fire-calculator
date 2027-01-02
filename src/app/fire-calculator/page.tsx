@@ -47,7 +47,8 @@ const faqItems = [
   },
 ];
 
-export default async function FireCalculatorPage({ searchParams }: { searchParams?: SearchParams }) {
+export default async function FireCalculatorPage({ searchParams }: { searchParams?: Promise<SearchParams> }) {
+  const sharedParams = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -72,7 +73,7 @@ export default async function FireCalculatorPage({ searchParams }: { searchParam
         suffix=""
         subhead="Keep contributing each month and estimate when your investments could cover your spending without a paycheck. Compare your target amount with your projected balance."
       />
-      <FireCalculator initialInputs={parseFiShareParams(searchParams)} isSignedIn={!!user} />
+      <FireCalculator initialInputs={parseFiShareParams(sharedParams)} isSignedIn={!!user} />
 
       <div className="content-section">
         <h2>How this FIRE calculator works</h2>

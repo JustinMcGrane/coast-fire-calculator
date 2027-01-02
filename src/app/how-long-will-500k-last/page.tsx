@@ -87,8 +87,9 @@ const faqItems = [
 export default async function HowLongWill500kLastPage({
   searchParams,
 }: {
-  searchParams?: SearchParams;
+  searchParams?: Promise<SearchParams>;
 }) {
+  const sharedParams = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -109,7 +110,7 @@ export default async function HowLongWill500kLastPage({
         subhead="Prefilled with $500,000 and a 4% ($20,000 a year) withdrawal. Test monthly spending and returns, and see how part-time income can stretch the runway."
       />
       <LongevityCalculator
-        initialInputs={parseLongevityShareParams(searchParams, prefilled)}
+        initialInputs={parseLongevityShareParams(sharedParams, prefilled)}
         isSignedIn={!!user}
       />
       <LongevityAmountGuide

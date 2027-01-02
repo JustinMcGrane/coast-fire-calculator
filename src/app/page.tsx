@@ -67,7 +67,8 @@ const faqItems = [
   },
 ];
 
-export default async function HomePage({ searchParams }: { searchParams?: SearchParams }) {
+export default async function HomePage({ searchParams }: { searchParams?: Promise<SearchParams> }) {
+  const sharedParams = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -89,7 +90,7 @@ export default async function HomePage({ searchParams }: { searchParams?: Search
         subhead="How much do you need invested today to stop saving for retirement? Enter your age, savings and spending goal to estimate your Coast FIRE number and when you could reach it."
       />
       <CoastCalculator
-        initialInputs={parseCoastShareParams(searchParams)}
+        initialInputs={parseCoastShareParams(sharedParams)}
         isSignedIn={!!user}
         showSaveExplainer
       />

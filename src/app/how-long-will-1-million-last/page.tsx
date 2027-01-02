@@ -87,8 +87,9 @@ const faqItems = [
 export default async function HowLongWill1MillionLastPage({
   searchParams,
 }: {
-  searchParams?: SearchParams;
+  searchParams?: Promise<SearchParams>;
 }) {
+  const sharedParams = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -109,7 +110,7 @@ export default async function HowLongWill1MillionLastPage({
         subhead="Prefilled with $1,000,000 and a 4% ($40,000 a year) withdrawal. Test spending and returns, and see what paying for health coverage before Medicare does to the runway."
       />
       <LongevityCalculator
-        initialInputs={parseLongevityShareParams(searchParams, prefilled)}
+        initialInputs={parseLongevityShareParams(sharedParams, prefilled)}
         isSignedIn={!!user}
       />
       <LongevityAmountGuide

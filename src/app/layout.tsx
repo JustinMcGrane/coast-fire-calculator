@@ -52,8 +52,8 @@ export const viewport: Viewport = {
   themeColor: "#0a1c2b",
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  const pathname = headers().get("x-pathname") ?? "";
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const pathname = (await headers()).get("x-pathname") ?? "";
   const isEmbedWidget = pathname.startsWith("/embed/");
 
   return (

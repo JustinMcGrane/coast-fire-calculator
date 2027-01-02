@@ -90,8 +90,9 @@ const faqItems = [
 export default async function CoastFireNumberByAgePage({
   searchParams,
 }: {
-  searchParams?: SearchParams;
+  searchParams?: Promise<SearchParams>;
 }) {
+  const sharedParams = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -110,7 +111,7 @@ export default async function CoastFireNumberByAgePage({
         emphasis="by age"
         subhead="Look up the invested amount you need at 25, 30, 35, 40, 45, 50, or 55 to coast to retirement — then plug your own numbers into the calculator."
       />
-      <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} isSignedIn={!!user} />
+      <CoastCalculator initialInputs={parseCoastShareParams(sharedParams)} isSignedIn={!!user} />
       <CoastByAgeTable />
 
       <div className="content-section">

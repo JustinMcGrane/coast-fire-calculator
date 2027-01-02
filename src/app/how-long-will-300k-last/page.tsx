@@ -87,8 +87,9 @@ const faqItems = [
 export default async function HowLongWill300kLastPage({
   searchParams,
 }: {
-  searchParams?: SearchParams;
+  searchParams?: Promise<SearchParams>;
 }) {
+  const sharedParams = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -109,7 +110,7 @@ export default async function HowLongWill300kLastPage({
         subhead="A $300,000 retirement portfolio, prefilled at a 4% withdrawal. Adjust spending, return, or age to see when the balance would run out."
       />
       <LongevityCalculator
-        initialInputs={parseLongevityShareParams(searchParams, prefilled)}
+        initialInputs={parseLongevityShareParams(sharedParams, prefilled)}
         isSignedIn={!!user}
       />
       <LongevityAmountGuide

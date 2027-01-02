@@ -11,16 +11,17 @@ export const metadata: Metadata = {
   alternates: { canonical: "/embed/coast-fire-calculator" },
 };
 
-export default function EmbedCoastFireCalculatorPage({
+export default async function EmbedCoastFireCalculatorPage({
   searchParams,
 }: {
-  searchParams?: SearchParams;
+  searchParams?: Promise<SearchParams>;
 }) {
-  const theme = parseEmbedTheme(searchParams?.theme);
+  const sharedParams = await searchParams;
+  const theme = parseEmbedTheme(sharedParams?.theme);
 
   return (
     <div className={`embed-widget embed-theme-${theme}`}>
-      <CoastCalculator initialInputs={parseCoastShareParams(searchParams)} embed />
+      <CoastCalculator initialInputs={parseCoastShareParams(sharedParams)} embed />
       <footer className="embed-attribution">
         <a href={`${PUBLIC_SITE_URL}/`} target="_blank" rel="noopener">
           Powered by Coast — Free Coast FIRE Calculator

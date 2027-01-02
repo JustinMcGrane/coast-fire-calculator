@@ -46,8 +46,9 @@ const faqItems = [
 export default async function HowLongWillMyMoneyLastPage({
   searchParams,
 }: {
-  searchParams?: SearchParams;
+  searchParams?: Promise<SearchParams>;
 }) {
+  const sharedParams = await searchParams;
   const supabase = await createClient();
   const {
     data: { user },
@@ -69,7 +70,7 @@ export default async function HowLongWillMyMoneyLastPage({
         subhead="Enter your savings, annual withdrawals and expected return to estimate how many years your money could last. Compare smaller withdrawals to see how they change your timeline."
       />
       <LongevityCalculator
-        initialInputs={parseLongevityShareParams(searchParams)}
+        initialInputs={parseLongevityShareParams(sharedParams)}
         isSignedIn={!!user}
         showSaveExplainer
       />
